@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="robots" content="noindex, nofollow, noarchive" />
-  <title>SLPD — SLOLINE POLICE DEPARTMENT Portal</title>
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+  <title>SLPD – SLOLINE POLICE DEPARTMENT Portal</title>
   <style>
     :root {
       --bg-dark: #070d19;
@@ -28,7 +28,7 @@
     }
 
     body {
-      background: radial-gradient(circle at top, #102447 0%, var(--bg-dark) 55%);
+      background: radial-gradient(circle at top, #102447 0%, var(--bg-dark) 58%);
       color: var(--text);
       min-height: 100vh;
       line-height: 1.5;
@@ -43,7 +43,7 @@
       z-index: 40;
     }
 
-    .topbar {
+    .header-inner {
       max-width: 1280px;
       margin: 0 auto;
       padding: 14px 18px;
@@ -60,24 +60,25 @@
       gap: 12px;
     }
 
-    .shield {
-      width: 44px;
-      height: 44px;
+    .badge-logo {
+      width: 46px;
+      height: 46px;
       border-radius: 12px;
       background: linear-gradient(135deg, #1d4ed8, #0284c7);
-      border: 1px solid rgba(234, 179, 8, 0.55);
-      display: grid;
-      place-items: center;
+      border: 1px solid rgba(147, 197, 253, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
       font-weight: 800;
-      font-size: 15px;
-      color: #fef08a;
-      box-shadow: 0 0 20px rgba(37, 99, 235, 0.35);
+      font-size: 13px;
+      letter-spacing: 0.5px;
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.35);
     }
 
     .brand h1 {
       font-size: 17px;
-      letter-spacing: 0.6px;
-      text-transform: uppercase;
+      font-weight: 800;
+      letter-spacing: 0.4px;
     }
 
     .brand p {
@@ -85,7 +86,7 @@
       color: var(--muted);
     }
 
-    .session-box {
+    .user-bar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -93,121 +94,100 @@
     }
 
     .pill {
-      padding: 6px 10px;
+      padding: 5px 10px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 600;
+      background: rgba(30, 41, 59, 0.9);
       border: 1px solid var(--border);
-      background: var(--bg-card);
-    }
-
-    .pill.duty-on {
-      border-color: rgba(34, 197, 94, 0.45);
-      color: #86efac;
-      background: rgba(34, 197, 94, 0.12);
-    }
-
-    .pill.duty-off {
-      border-color: rgba(239, 68, 68, 0.4);
-      color: #fca5a5;
-      background: rgba(239, 68, 68, 0.12);
-    }
-
-    .pill.cmd {
-      border-color: rgba(234, 179, 8, 0.55);
-      color: #fde047;
-      background: rgba(234, 179, 8, 0.14);
-    }
-
-    button {
-      cursor: pointer;
-      border: 1px solid transparent;
-      border-radius: 10px;
-      padding: 8px 13px;
-      font-size: 13px;
-      font-weight: 600;
       color: var(--text);
-      background: var(--bg-card-2);
-      transition: 0.16s ease;
     }
 
-    button:hover {
-      filter: brightness(1.12);
+    .pill.command {
+      background: rgba(234, 179, 8, 0.16);
+      border-color: rgba(234, 179, 8, 0.45);
+      color: #fde047;
     }
 
-    button.primary {
-      background: linear-gradient(135deg, #2563eb, #0284c7);
+    .pill.fto {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: #7dd3fc;
     }
 
-    button.success {
-      background: rgba(34, 197, 94, 0.18);
-      border-color: rgba(34, 197, 94, 0.45);
-      color: #86efac;
-    }
-
-    button.warn {
-      background: rgba(239, 68, 68, 0.16);
-      border-color: rgba(239, 68, 68, 0.42);
-      color: #fca5a5;
-    }
-
-    nav {
+    nav.tabs {
       max-width: 1280px;
       margin: 0 auto;
       padding: 0 18px 12px;
       display: flex;
+      flex-wrap: wrap;
       gap: 8px;
-      overflow-x: auto;
     }
 
     .tab-btn {
-      white-space: nowrap;
-      background: var(--bg-card);
+      padding: 8px 14px;
+      border-radius: 10px;
       border: 1px solid var(--border);
+      background: rgba(14, 26, 46, 0.85);
       color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+      border-color: rgba(96, 165, 250, 0.5);
     }
 
     .tab-btn.active {
-      background: rgba(37, 99, 235, 0.24);
-      border-color: rgba(56, 189, 248, 0.55);
+      background: var(--accent);
       color: #fff;
+      border-color: #60a5fa;
     }
 
     main {
       max-width: 1280px;
-      margin: 22px auto 60px;
+      margin: 20px auto 60px;
       padding: 0 18px;
     }
 
-    .grid-2 {
+    .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
       gap: 16px;
+    }
+
+    .grid-2 {
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
     }
 
     .grid-3 {
-      display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
+    }
+
+    .grid-4 {
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
     }
 
     .card {
-      background: rgba(14, 26, 46, 0.9);
+      background: linear-gradient(180deg, rgba(14, 26, 46, 0.94), rgba(9, 17, 32, 0.96));
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 18px;
-      margin-bottom: 16px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
     }
 
     .card h2 {
-      font-size: 18px;
-      margin-bottom: 6px;
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 10px;
     }
 
     .card h3 {
-      font-size: 15px;
-      margin-bottom: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 6px;
     }
 
     .muted {
@@ -215,12 +195,73 @@
       font-size: 13px;
     }
 
-    .row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
+    .stat-num {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--accent-2);
+      margin-top: 4px;
+    }
+
+    .btn {
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
       align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: #1d4ed8;
+    }
+
+    .btn-success {
+      background: #15803d;
+      color: #fff;
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.35);
+    }
+
+    .btn-ghost {
+      background: rgba(30, 41, 59, 0.7);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 12px;
+      border-radius: 7px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
       margin-top: 10px;
+    }
+
+    label {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
     }
 
     input, select, textarea {
@@ -228,27 +269,39 @@
       padding: 9px 11px;
       border-radius: 9px;
       border: 1px solid var(--border);
-      background: #070e1b;
+      background: #070e1c;
       color: var(--text);
       font-size: 13px;
     }
 
     textarea {
-      min-height: 84px;
+      min-height: 90px;
       resize: vertical;
     }
 
-    label {
-      display: block;
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 4px;
+    table {
+      width: 100%;
+      border-collapse: collapse;
       margin-top: 10px;
+      font-size: 13px;
     }
 
-    .badge {
+    th, td {
+      padding: 10px 8px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .tag {
       display: inline-block;
-      padding: 3px 8px;
+      padding: 2px 8px;
       border-radius: 999px;
       font-size: 11px;
       font-weight: 700;
@@ -257,74 +310,29 @@
       border: 1px solid rgba(56, 189, 248, 0.3);
     }
 
-    .badge.gold {
-      background: rgba(234, 179, 8, 0.16);
-      color: #fde047;
-      border-color: rgba(234, 179, 8, 0.45);
-    }
-
-    .badge.on {
+    .tag.active {
       background: rgba(34, 197, 94, 0.16);
       color: #86efac;
-      border-color: rgba(34, 197, 94, 0.45);
+      border-color: rgba(34, 197, 94, 0.35);
     }
 
-    .badge.off {
-      background: rgba(239, 68, 68, 0.15);
-      color: #fca5a5;
-      border-color: rgba(239, 68, 68, 0.4);
+    .tag.off {
+      background: rgba(148, 163, 184, 0.14);
+      color: #cbd5e1;
+      border-color: rgba(148, 163, 184, 0.25);
     }
 
-    .vehicle-img, .outfit-img {
-      width: 100%;
-      height: 165px;
-      object-fit: cover;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #060b14;
-      margin-bottom: 10px;
+    .row-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
     }
 
-    .rule-item {
-      border: 1px solid var(--border);
-      background: var(--bg-card-2);
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 12px;
-    }
-
-    .rule-item pre {
-      white-space: pre-wrap;
-      font-family: inherit;
+    .pre-text {
+      white-space: pre-line;
       font-size: 13px;
       color: #e2e8f0;
-      margin-top: 8px;
-    }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 14, 0.78);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 60;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal {
-      width: 100%;
-      max-width: 480px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
-      max-height: 90vh;
-      overflow-y: auto;
+      margin-top: 6px;
     }
 
     .toast {
@@ -332,110 +340,51 @@
       bottom: 18px;
       right: 18px;
       background: #0f172a;
-      border: 1px solid rgba(56, 189, 248, 0.5);
-      color: #f8fafc;
-      padding: 11px 15px;
+      border: 1px solid rgba(96, 165, 250, 0.5);
+      color: #fff;
+      padding: 11px 16px;
       border-radius: 10px;
       font-size: 13px;
-      z-index: 80;
-      display: none;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 100;
     }
 
-    .hidden {
-      display: none !important;
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
     }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
+    .banner-notice {
+      background: rgba(37, 99, 235, 0.14);
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
       font-size: 13px;
-    }
-
-    th, td {
-      padding: 9px 10px;
-      border-bottom: 1px solid var(--border);
-      text-align: left;
-    }
-
-    th {
-      color: var(--muted);
-      font-size: 12px;
     }
   </style>
 </head>
 <body>
   <header>
-    <div class="topbar">
+    <div class="header-inner">
       <div class="brand">
-        <div class="shield">SLPD</div>
+        <div class="badge-logo">SLPD</div>
         <div>
           <h1>SLOLINE POLICE DEPARTMENT</h1>
-          <p>Interni policijski portal • SLOLINE RP</p>
+          <p>Interni policijski portal · SLOLINE RP</p>
         </div>
       </div>
-      <div class="session-box" id="sessionControls"></div>
+      <div class="user-bar" id="userBar"></div>
     </div>
-    <nav id="mainNav">
-      <button class="tab-btn active" data-tab="dashboard">Pregled & Dolžnost</button>
-      <button class="tab-btn" data-tab="roster">Osebje & Čini</button>
-      <button class="tab-btn" data-tab="fleet">Vozni park</button>
-      <button class="tab-btn" data-tab="outfits">Obleke</button>
-      <button class="tab-btn" data-tab="handbook">Priročnik</button>
-      <button class="tab-btn" data-tab="announcements">Obvestila & Pohvale</button>
-      <button class="tab-btn hidden" id="ftoNavBtn" data-tab="fto">FTO Ocene</button>
-    </nav>
+    <nav class="tabs" id="tabsBar"></nav>
   </header>
 
   <main id="appContent"></main>
-
-  <div class="modal-backdrop" id="authModal">
-    <div class="modal">
-      <div class="row" style="justify-content:space-between;margin-top:0;">
-        <h3 id="authModalTitle">Prijava v SLPD</h3>
-        <button onclick="closeAuthModal()">✕</button>
-      </div>
-      <div class="row">
-        <button id="modeLoginBtn" class="primary" onclick="setAuthMode('login')">Prijava (Značka + PIN)</button>
-        <button id="modeRegisterBtn" onclick="setAuthMode('register')">Registracija novega policista</button>
-      </div>
-
-      <div id="loginForm">
-        <label>3-mestna značka</label>
-        <input id="loginBadge" maxlength="3" placeholder="npr. 223" />
-        <label>4-mestna PIN koda</label>
-        <input id="loginPin" type="password" maxlength="4" placeholder="••••" />
-        <div class="row" style="margin-top:14px;">
-          <button class="primary" onclick="handleLogin()">Prijavi se</button>
-        </div>
-      </div>
-
-      <div id="registerForm" class="hidden">
-        <p class="muted" style="margin-top:8px;">Če je baza še prazna, prvi registrirani policist samodejno dobi poveljniške pravice (COMMAND).</p>
-        <label>RP Ime in priimek</label>
-        <input id="regName" placeholder="npr. Luka Novak" />
-        <label>3-mestna značka (samo številke)</label>
-        <input id="regBadge" maxlength="3" placeholder="npr. 101" />
-        <label>Discord uporabniško ime</label>
-        <input id="regDiscord" placeholder="npr. luka_rp" />
-        <label>Enota</label>
-        <select id="regUnit">
-          <option value="PD">PD</option>
-          <option value="CID">CID</option>
-          <option value="SWAT">SWAT</option>
-          <option value="Prometna">Prometna</option>
-        </select>
-        <label>Čin (1–13)</label>
-        <select id="regRank"></select>
-        <label>4-mestna PIN koda</label>
-        <input id="regPin" type="password" maxlength="4" placeholder="npr. 1234" />
-        <div class="row" style="margin-top:14px;">
-          <button class="primary" onclick="handleRegister()">Ustvari profil</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <div class="toast" id="toast"></div>
 
   <script>
@@ -462,6 +411,7 @@
       "Supervisor"
     ]);
 
+    const UNITS = ["PD", "CID", "SWAT", "Prometna"];
     const STORAGE_KEY = "slpd_portal_state_v1";
 
     const DEFAULT_RULES = [
@@ -469,142 +419,135 @@
         id: "r-radio",
         category: "Postopki",
         title: "Radijska komunikacija in značke",
-        content: "• Na radiu se uporablja samo 3-mestna številka značke brez črk B ali L (npr. 223).
-• 10-4 = Potrditev / razumljeno.
-• 10-7 = Izven dolžnosti.
-• 10-8 = Na dolžnosti / aktiven.
-• 10-20 = Trenutna lokacija.
-• 10-3 = Radijska tišina (nujni promet).
-• 10-99 = Policist v stiski / nujna okrepitev."
+        content: "• Na radiu se uporablja samo 3-mestna številka značke brez črk B ali L (npr. 223).\n• 10-4 = Potrditev / razumljeno.\n• 10-7 = Izven dolžnosti.\n• 10-8 = Na dolžnosti / aktiven.\n• 10-20 = Trenutna lokacija.\n• 10-3 = Radijska tišina (nujni promet).\n• 10-99 = Policist v stiski / nujna okrepitev."
       },
       {
         id: "r-force",
         category: "Prisilna sredstva",
         title: "Stopnjevanje prisilnih sredstev",
-        content: "• Uporaba prisilnih sredstev mora biti sorazmerna grožnji in zakonita.
-• 1. stopnja: Prisotnost in jasen poveljniški glas.
-• 2. stopnja: Fizična sila / lisice / vodenje.
-• 3. stopnja: Poprovi sprej / elektrošoker (Taser) ali palica (kjer je predvideno).
-• 4. stopnja: Strelno orožje — izključno ob neposredni smrtni nevarnosti ali hudi ogroženosti življenja."
+        content: "• Uporaba prisilnih sredstev mora biti sorazmerna in zakonita.\n• 1. stopnja: Prisotnost in jasen poveljniški nastop.\n• 2. stopnja: Fizična sila / lisice / vodenje.\n• 3. stopnja: Poprovi sprej / elektrošoker (Taser).\n• 4. stopnja: Strelno orožje — izključno ob neposredni smrtni nevarnosti."
       },
       {
         id: "r-robbery",
         category: "Rop",
         title: "Postopek ob ropu (trgovina / banka)",
-        content: "• Potrdi lokacijo in enote na radiu (10-8 / 10-20), vzpostavi perimetra in zaščiti civiliste.
-• Določi vodjo intervencije (najvišji čin / COMMAND na kraju).
-• Komuniciraj mirno, izogibaj se nepotrebnim tveganjem ob talcih in sledi navodilom vodje."
-      },
-      {
-        id: "r-mdt",
-        category: "MDT & Poročila",
-        title: "MDT predloga — Poročilo o intervenciji / postopku",
-        content: "• Datum in ura:
-• Sodelujoče značke (3-mestne) in enote:
-• Lokacija:
-• Kratki potek dogodka:
-• Uporabljena prisilna sredstva / zasegi / kazni:
-• Podpis (Ime, značka, čin):"
-      },
-      {
-        id: "r-station",
-        category: "Hišni red na PP",
-        title: "Hišni red na policijski postaji (PP)",
-        content: "• V garažah, celicah in pisarnah ohranjaj red in disciplino.
-• V prostore za pridržanje brez razloga in nadzora ne vstopaj sam.
-• Ob koncu izmene preklopi status na 10-7 in pospravi opremo."
-      },
-      {
-        id: "r-order",
-        category: "Javni red",
-        title: "Javni red in obravnava civilistov",
-        content: "• Do civilistov nastopaj profesionalno, spoštljivo in odločno.
-• Jasno pojasni razlog za postopek, identiteto/značko ter pravice oziroma obveznosti."
-      },
-      {
-        id: "r-disc",
-        category: "Disciplinska",
-        title: "Disciplinske stopnje (1A – 3A)",
-        content: "• Stopnja 1A: Opomin / dodatno usposabljanje pri manjših napakah.
-• Stopnja 2A: Resnejša kršitev pravil ali komunikacije — začasni ukrep / opomin v evidenci.
-• Stopnja 3A: Huda kršitev ali neupoštevanje poveljstva — suspenz ali odpustitev po odločitvi poveljstva."
+        content: "• Potrdi lokacijo in enote na poti preko radia.\n• Določi vodjo intervencije (najvišji čin / COMMAND).\n• Zavzemi varno kritje in prepreči nepotrebno tveganje za civiliste."
       }
     ];
+
+    const DEFAULT_VEHICLES = [
+      {
+        id: "v-1",
+        name: "SLPD Patrol Cruiser (Marked)",
+        unit: "PD",
+        minRank: "Intern Officer",
+        plate: "SLPD-101",
+        status: "Na voljo"
+      },
+      {
+        id: "v-2",
+        name: "SLPD Traffic Interceptor",
+        unit: "Prometna",
+        minRank: "Officer II",
+        plate: "SLPD-204",
+        status: "Na voljo"
+      },
+      {
+        id: "v-3",
+        name: "CID Unmarked Sedan",
+        unit: "CID",
+        minRank: "Detective",
+        plate: "SLPD-309",
+        status: "Na voljo"
+      },
+      {
+        id: "v-4",
+        name: "SWAT Tactical BearCat",
+        unit: "SWAT",
+        minRank: "Officer III",
+        plate: "SLPD-401",
+        status: "Na voljo"
+      }
+    ];
+
+    const DEFAULT_OUTFITS = [
+      {
+        id: "o-1",
+        name: "Modra osnovna uniforma (PD)",
+        unit: "PD",
+        minRank: "Intern Officer",
+        notes: "Predpisana temno modra policijska srajca, hlače, značka in pas."
+      },
+      {
+        id: "o-2",
+        name: "Prometna odsevna modra uniforma",
+        unit: "Prometna",
+        minRank: "Officer I",
+        notes: "Modra uniforma z odsevnimi elementi za nadzor prometa."
+      },
+      {
+        id: "o-3",
+        name: "Civilno / preiskovalno oblačilo CID",
+        unit: "CID",
+        minRank: "Detective",
+        notes: "Urejeno oblačilo z vidno značko ob uradnem postopku."
+      },
+      {
+        id: "o-4",
+        name: "Taktična oprema SWAT",
+        unit: "SWAT",
+        minRank: "Officer III",
+        notes: "Taktični jopič, čelada in zaščitna oprema samo za intervencije."
+      }
+    ];
+
+    function createInitialState() {
+      return {
+        officers: [],
+        sessionBadge: null,
+        activeTab: "overview",
+        rules: DEFAULT_RULES,
+        vehicles: DEFAULT_VEHICLES,
+        outfits: DEFAULT_OUTFITS,
+        ftoAssignments: [],
+        ftoEvaluations: [],
+        dutyLogs: []
+      };
+    }
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          return {
-            officers: parsed.officers || [],
-            vehicles: parsed.vehicles || [],
-            outfits: parsed.outfits || [],
-            rules: parsed.rules && parsed.rules.length ? parsed.rules : DEFAULT_RULES,
-            announcements: parsed.announcements || [],
-            ftoEvaluations: parsed.ftoEvaluations || [],
-            sessionBadge: parsed.sessionBadge || null
-          };
-        }
-      } catch (e) {
-        console.error(e);
+        if (!raw) return createInitialState();
+        const parsed = JSON.parse(raw);
+        return {
+          ...createInitialState(),
+          ...parsed,
+          officers: Array.isArray(parsed.officers) ? parsed.officers : [],
+          rules: Array.isArray(parsed.rules) ? parsed.rules : DEFAULT_RULES,
+          vehicles: Array.isArray(parsed.vehicles) ? parsed.vehicles : DEFAULT_VEHICLES,
+          outfits: Array.isArray(parsed.outfits) ? parsed.outfits : DEFAULT_OUTFITS,
+          ftoAssignments: Array.isArray(parsed.ftoAssignments) ? parsed.ftoAssignments : [],
+          ftoEvaluations: Array.isArray(parsed.ftoEvaluations) ? parsed.ftoEvaluations : [],
+          dutyLogs: Array.isArray(parsed.dutyLogs) ? parsed.dutyLogs : []
+        };
+      } catch {
+        return createInitialState();
       }
-      return {
-        officers: [],
-        vehicles: [
-          {
-            id: "v-1",
-            name: "Cruiser PD",
-            plate: "SLPD-01",
-            rank: "Officer I",
-            unit: "PD",
-            status: "Prosto",
-            image: ""
-          }
-        ],
-        outfits: [
-          {
-            id: "o-1",
-            title: "Osnovna modra uniforma PD",
-            rank: "Officer I",
-            unit: "PD",
-            notes: "Predpisana modra policijska srajca/jakna, pas z opremo in značka.",
-            image: ""
-          }
-        ],
-        rules: DEFAULT_RULES,
-        announcements: [
-          {
-            id: "a-1",
-            type: "Obvestilo",
-            title: "Dobrodošli v SLPD portalu",
-            body: "Prvi registrirani policist v sistemu prejme poveljniške pravice (COMMAND). Pred izmeno ne pozabi na status 10-8.",
-            author: "SLPD Sistem",
-            date: new Date().toLocaleDateString("sl-SI")
-          }
-        ],
-        ftoEvaluations: [],
-        sessionBadge: null
-      };
     }
 
     let state = loadState();
-    let activeTab = "dashboard";
-    let handbookFilter = "Vse";
 
     function saveState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      render();
     }
 
     function showToast(msg) {
       const el = document.getElementById("toast");
       el.textContent = msg;
-      el.style.display = "block";
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => {
-        el.style.display = "none";
-      }, 2800);
+      el.classList.add("show");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => el.classList.remove("show"), 2600);
     }
 
     function getCurrentOfficer() {
@@ -612,660 +555,25 @@
       return state.officers.find(o => o.badge === state.sessionBadge) || null;
     }
 
-    function isCommand(officer) {
+    function hasCommand(officer = getCurrentOfficer()) {
       if (!officer) return false;
-      return COMMAND_RANKS.has(officer.rank);
+      return Boolean(officer.isCommand) || COMMAND_RANKS.has(officer.rank);
     }
 
-    function isFto(officer) {
+    function hasFtoRole(officer = getCurrentOfficer()) {
       if (!officer) return false;
-      return Boolean(officer.isFto) || isCommand(officer);
+      return Boolean(officer.isFto) || hasCommand(officer);
     }
 
-    function openAuthModal(mode = "login") {
-      setAuthMode(mode);
-      document.getElementById("authModal").classList.add("open");
+    function rankIndex(rank) {
+      const idx = RANKS.indexOf(rank);
+      return idx === -1 ? RANKS.length : idx;
     }
 
-    function closeAuthModal() {
-      document.getElementById("authModal").classList.remove("open");
-    }
-
-    function setAuthMode(mode) {
-      const isLogin = mode === "login";
-      document.getElementById("loginForm").classList.toggle("hidden", !isLogin);
-      document.getElementById("registerForm").classList.toggle("hidden", isLogin);
-      document.getElementById("modeLoginBtn").classList.toggle("primary", isLogin);
-      document.getElementById("modeRegisterBtn").classList.toggle("primary", !isLogin);
-      document.getElementById("authModalTitle").textContent = isLogin ? "Prijava v SLPD" : "Registracija novega policista";
-    }
-
-    function handleLogin() {
-      const badge = document.getElementById("loginBadge").value.trim();
-      const pin = document.getElementById("loginPin").value.trim();
-      const found = state.officers.find(o => o.badge === badge && o.pin === pin);
-      if (!found) {
-        showToast("Napačna značka ali PIN koda.");
-        return;
-      }
-      state.sessionBadge = found.badge;
-      closeAuthModal();
-      saveState();
-      showToast(`Prijavljen kot ${found.name} [${found.badge}]`);
-    }
-
-    function handleRegister() {
-      const name = document.getElementById("regName").value.trim();
-      const badge = document.getElementById("regBadge").value.trim();
-      const discord = document.getElementById("regDiscord").value.trim();
-      const unit = document.getElementById("regUnit").value;
-      const rank = document.getElementById("regRank").value;
-      const pin = document.getElementById("regPin").value.trim();
-
-      if (!name || !/^\d{3}$/.test(badge) || !/^\d{4}$/.test(pin)) {
-        showToast("Vnesi ime, 3-mestno značko in 4-mestno PIN kodo.");
-        return;
-      }
-      if (state.officers.some(o => o.badge === badge)) {
-        showToast("Ta značka že obstaja.");
-        return;
-      }
-
-      const firstOfficer = state.officers.length === 0;
-      const finalRank = firstOfficer ? "Chief of Police" : rank;
-
-      const newOfficer = {
-        id: "off-" + Date.now(),
-        name,
-        badge,
-        discord: discord || "-",
-        unit,
-        rank: finalRank,
-        pin,
-        duty: "10-7",
-        isFto: firstOfficer
-      };
-
-      state.officers.push(newOfficer);
-      state.sessionBadge = badge;
-      closeAuthModal();
-      saveState();
-      showToast(firstOfficer
-        ? `Registriran kot prvi policist — dodeljen čin Chief of Police (COMMAND).`
-        : `Profil za značko ${badge} ustvarjen.`);
-    }
-
-    function logout() {
-      state.sessionBadge = null;
-      if (activeTab === "fto") activeTab = "dashboard";
-      saveState();
-      showToast("Odjavljen.");
-    }
-
-    function toggleDuty() {
-      const me = getCurrentOfficer();
-      if (!me) {
-        openAuthModal("login");
-        return;
-      }
-      me.duty = me.duty === "10-8" ? "10-7" : "10-8";
-      saveState();
-      showToast(`Status spremenjen na ${me.duty}`);
-    }
-
-    function renderTopbar() {
-      const me = getCurrentOfficer();
-      const box = document.getElementById("sessionControls");
-      const ftoBtn = document.getElementById("ftoNavBtn");
-      ftoBtn.classList.toggle("hidden", !isFto(me));
-
-      if (!me) {
-        box.innerHTML = `
-          <span class="pill">Gost (samo vpogled)</span>
-          <button class="primary" onclick="openAuthModal('login')">Prijava</button>
-          <button onclick="openAuthModal('register')">Registracija</button>
-        `;
-        return;
-      }
-
-      const dutyClass = me.duty === "10-8" ? "duty-on" : "duty-off";
-      box.innerHTML = `
-        <span class="pill ${dutyClass}">Status: ${me.duty}</span>
-        <span class="pill ${isCommand(me) ? "cmd" : ""}">${me.name} [${me.badge}] • ${me.rank}</span>
-        <button class="${me.duty === "10-8" ? "warn" : "success"}" onclick="toggleDuty()">
-          ${me.duty === "10-8" ? "Preklopi na 10-7" : "Preklopi na 10-8"}
-        </button>
-        <button onclick="logout()">Odjava</button>
-      `;
-    }
-
-    function renderDashboard() {
-      const me = getCurrentOfficer();
-      const onDuty = state.officers.filter(o => o.duty === "10-8");
-      const latestRule = state.rules[0];
-      const latestAnn = state.announcements[0];
-
-      return `
-        <div class="grid-3">
-          <div class="card">
-            <h3>Aktivni na dolžnosti (10-8)</h3>
-            <p style="font-size:28px;font-weight:800;margin:6px 0;">${onDuty.length}</p>
-            <p class="muted">${onDuty.length ? onDuty.map(o => `${o.name} [${o.badge}]`).join(", ") : "Trenutno ni prijavljenih policistov na 10-8."}</p>
-          </div>
-          <div class="card">
-            <h3>Vozila in osebje</h3>
-            <p style="font-size:28px;font-weight:800;margin:6px 0;">${state.officers.length} / ${state.vehicles.length}</p>
-            <p class="muted">Registriranih policistov / vozil v voznem parku.</p>
-          </div>
-          <div class="card">
-            <h3>Tvoj dostop</h3>
-            <p style="font-size:18px;font-weight:700;margin:8px 0;">${me ? (isCommand(me) ? "COMMAND (Polno urejanje)" : "Standardni dostop") : "Ni prijave"}</p>
-            <p class="muted">${me ? `Enota: ${me.unit} • Čin: ${me.rank}` : "Prijavi se ali se registriraj za vodenje statusa."}</p>
-          </div>
-        </div>
-
-        <div class="grid-2">
-          <div class="card">
-            <h3>Zadnje obvestilo</h3>
-            ${latestAnn ? `
-              <span class="badge">${latestAnn.type}</span>
-              <h3 style="margin-top:8px;">${escapeHtml(latestAnn.title)}</h3>
-              <p class="muted" style="margin-bottom:8px;">${escapeHtml(latestAnn.author)} • ${latestAnn.date}</p>
-              <p>${escapeHtml(latestAnn.body)}</p>
-            ` : `<p class="muted">Ni objavljenih obvestil.</p>`}
-          </div>
-          <div class="card">
-            <h3>Hiter pogled v priročnik</h3>
-            ${latestRule ? `
-              <span class="badge gold">${escapeHtml(latestRule.category)}</span>
-              <h3 style="margin-top:8px;">${escapeHtml(latestRule.title)}</h3>
-              <pre style="white-space:pre-wrap;font-family:inherit;font-size:13px;color:#cbd5e1;margin-top:6px;">${escapeHtml(latestRule.content)}</pre>
-            ` : `<p class="muted">Priročnik je prazen.</p>`}
-          </div>
-        </div>
-      `;
-    }
-
-    function renderRoster() {
-      const me = getCurrentOfficer();
-      const canEdit = isCommand(me);
-
-      const rows = state.officers
-        .slice()
-        .sort((a, b) => RANKS.indexOf(a.rank) - RANKS.indexOf(b.rank))
-        .map(o => `
-          <tr>
-            <td><strong>[${escapeHtml(o.badge)}]</strong> ${escapeHtml(o.name)}</td>
-            <td>${escapeHtml(o.rank)} ${isCommand(o) ? '<span class="badge gold">COMMAND</span>' : ''}</td>
-            <td>${escapeHtml(o.unit)}</td>
-            <td>${escapeHtml(o.discord)}</td>
-            <td><span class="badge ${o.duty === "10-8" ? "on" : "off"}">${o.duty}</span></td>
-            <td>${o.isFto ? '<span class="badge">FTO</span>' : '-'}</td>
-            ${canEdit ? `
-              <td>
-                <select onchange="updateOfficerRank('${o.id}', this.value)" style="min-width:155px;">
-                  ${RANKS.map(r => `<option value="${r}" ${o.rank === r ? "selected" : ""}>${r}</option>`).join("")}
-                </select>
-                <button onclick="toggleOfficerFto('${o.id}')" style="margin-top:4px;">${o.isFto ? "Odstrani FTO" : "Dodeli FTO"}</button>
-                <button class="warn" onclick="deleteOfficer('${o.id}')" style="margin-top:4px;">Briši</button>
-              </td>
-            ` : ""}
-          </tr>
-        `).join("");
-
-      return `
-        <div class="card">
-          <h2>Osebje & 13 SLPD Činov</h2>
-          <p class="muted">Urejanje činov in vlog FTO je omejeno na COMMAND (Chief of Police, Lieutenant, Sergeant, Supervisor).</p>
-          <div style="overflow-x:auto;margin-top:12px;">
-            <table>
-              <thead>
-                <tr>
-                  <th>Policist</th>
-                  <th>Čin</th>
-                  <th>Enota</th>
-                  <th>Discord</th>
-                  <th>Status</th>
-                  <th>FTO</th>
-                  ${canEdit ? "<th>Poveljniški ukrepi</th>" : ""}
-                </tr>
-              </thead>
-              <tbody>
-                ${rows || `<tr><td colspan="7" class="muted">Še ni registriranih policistov.</td></tr>`}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      `;
-    }
-
-    function updateOfficerRank(id, rank) {
-      if (!isCommand(getCurrentOfficer())) return;
-      const off = state.officers.find(o => o.id === id);
-      if (off) {
-        off.rank = rank;
-        saveState();
-        showToast(`Čin posodobljen: ${off.name} -> ${rank}`);
-      }
-    }
-
-    function toggleOfficerFto(id) {
-      if (!isCommand(getCurrentOfficer())) return;
-      const off = state.officers.find(o => o.id === id);
-      if (off) {
-        off.isFto = !off.isFto;
-        saveState();
-        showToast(`FTO vloga ${off.isFto ? "dodeljena" : "odstranjena"} za ${off.name}`);
-      }
-    }
-
-    function deleteOfficer(id) {
-      if (!isCommand(getCurrentOfficer())) return;
-      state.officers = state.officers.filter(o => o.id !== id);
-      saveState();
-      showToast("Profil policista odstranjen.");
-    }
-
-    function renderFleet() {
-      const me = getCurrentOfficer();
-      const canEdit = isCommand(me);
-
-      const cards = state.vehicles.map(v => `
-        <div class="card" style="margin-bottom:0;">
-          ${v.image ? `<img class="vehicle-img" src="${escapeAttr(v.image)}" alt="${escapeAttr(v.name)}" />` : `<div class="vehicle-img" style="display:grid;place-items:center;color:var(--muted);">Brez slike vozila</div>`}
-          <div class="row" style="justify-content:space-between;margin-top:0;">
-            <h3>${escapeHtml(v.name)}</h3>
-            <span class="badge ${v.status === "Prosto" ? "on" : "off"}">${escapeHtml(v.status)}</span>
-          </div>
-          <p class="muted">Registrska / oznaka: <strong>${escapeHtml(v.plate)}</strong></p>
-          <p class="muted">Čin: <strong>${escapeHtml(v.rank)}</strong> • Enota: <strong>${escapeHtml(v.unit)}</strong></p>
-          ${canEdit ? `
-            <div class="row">
-              <button onclick="toggleVehicleStatus('${v.id}')">Spremeni status</button>
-              <button class="warn" onclick="deleteVehicle('${v.id}')">Briši</button>
-            </div>
-          ` : ""}
-        </div>
-      `).join("");
-
-      return `
-        ${canEdit ? `
-          <div class="card">
-            <h3>Dodaj službeno vozilo (COMMAND)</h3>
-            <div class="grid-2">
-              <div>
-                <label>Naziv vozila</label>
-                <input id="vehName" placeholder="npr. Police Interceptor" />
-                <label>Oznaka / tablica</label>
-                <input id="vehPlate" placeholder="npr. SLPD-12" />
-                <label>Povezava do slike (URL)</label>
-                <input id="vehImg" placeholder="https://..." />
-              </div>
-              <div>
-                <label>Zahtevani čin</label>
-                <select id="vehRank">${RANKS.map(r => `<option value="${r}">${r}</option>`).join("")}</select>
-                <label>Enota</label>
-                <select id="vehUnit">
-                  <option value="PD">PD</option>
-                  <option value="CID">CID</option>
-                  <option value="SWAT">SWAT</option>
-                  <option value="Prometna">Prometna</option>
-                </select>
-                <label>Status</label>
-                <select id="vehStatus">
-                  <option value="Prosto">Prosto</option>
-                  <option value="Na intervenciji">Na intervenciji</option>
-                  <option value="V servisu">V servisu</option>
-                </select>
-              </div>
-            </div>
-            <div class="row" style="margin-top:14px;">
-              <button class="primary" onclick="addVehicle()">Dodaj vozilo</button>
-            </div>
-          </div>
-        ` : ""}
-        <div class="grid-3">${cards || `<p class="muted">Ni dodanih vozil.</p>`}</div>
-      `;
-    }
-
-    function addVehicle() {
-      if (!isCommand(getCurrentOfficer())) return;
-      const name = document.getElementById("vehName").value.trim();
-      const plate = document.getElementById("vehPlate").value.trim();
-      const image = document.getElementById("vehImg").value.trim();
-      const rank = document.getElementById("vehRank").value;
-      const unit = document.getElementById("vehUnit").value;
-      const status = document.getElementById("vehStatus").value;
-      if (!name || !plate) {
-        showToast("Vnesi naziv in oznako vozila.");
-        return;
-      }
-      state.vehicles.unshift({ id: "v-" + Date.now(), name, plate, image, rank, unit, status });
-      saveState();
-      showToast("Vozilo dodano v vozni park.");
-    }
-
-    function toggleVehicleStatus(id) {
-      if (!isCommand(getCurrentOfficer())) return;
-      const v = state.vehicles.find(x => x.id === id);
-      if (!v) return;
-      const cycle = ["Prosto", "Na intervenciji", "V servisu"];
-      v.status = cycle[(cycle.indexOf(v.status) + 1) % cycle.length];
-      saveState();
-    }
-
-    function deleteVehicle(id) {
-      if (!isCommand(getCurrentOfficer())) return;
-      state.vehicles = state.vehicles.filter(x => x.id !== id);
-      saveState();
-      showToast("Vozilo odstranjeno.");
-    }
-
-    function renderOutfits() {
-      const me = getCurrentOfficer();
-      const canEdit = isCommand(me);
-
-      const cards = state.outfits.map(o => `
-        <div class="card" style="margin-bottom:0;">
-          ${o.image ? `<img class="outfit-img" src="${escapeAttr(o.image)}" alt="${escapeAttr(o.title)}" />` : `<div class="outfit-img" style="display:grid;place-items:center;color:var(--muted);">Brez slike uniforme</div>`}
-          <h3>${escapeHtml(o.title)}</h3>
-          <p class="muted" style="margin:4px 0;">Čin: <strong>${escapeHtml(o.rank)}</strong> • Enota: <strong>${escapeHtml(o.unit)}</strong></p>
-          <p style="font-size:13px;margin-top:6px;">${escapeHtml(o.notes || "")}</p>
-          ${canEdit ? `<div class="row"><button class="warn" onclick="deleteOutfit('${o.id}')">Briši</button></div>` : ""}
-        </div>
-      `).join("");
-
-      return `
-        ${canEdit ? `
-          <div class="card">
-            <h3>Dodaj uniformo / obleko (COMMAND)</h3>
-            <div class="grid-2">
-              <div>
-                <label>Naziv uniforme</label>
-                <input id="outTitle" placeholder="npr. Taktična uniforma SWAT" />
-                <label>Povezava do slike (URL)</label>
-                <input id="outImg" placeholder="https://..." />
-              </div>
-              <div>
-                <label>Čin</label>
-                <select id="outRank">${RANKS.map(r => `<option value="${r}">${r}</option>`).join("")}</select>
-                <label>Enota</label>
-                <select id="outUnit">
-                  <option value="PD">PD</option>
-                  <option value="CID">CID</option>
-                  <option value="SWAT">SWAT</option>
-                  <option value="Prometna">Prometna</option>
-                </select>
-              </div>
-            </div>
-            <label>Opis / navodila za oblačenje</label>
-            <textarea id="outNotes" placeholder="Podrobnosti o nošenju uniforme..."></textarea>
-            <div class="row" style="margin-top:12px;">
-              <button class="primary" onclick="addOutfit()">Shrani uniformo</button>
-            </div>
-          </div>
-        ` : ""}
-        <div class="grid-3">${cards || `<p class="muted">Ni dodanih uniform.</p>`}</div>
-      `;
-    }
-
-    function addOutfit() {
-      if (!isCommand(getCurrentOfficer())) return;
-      const title = document.getElementById("outTitle").value.trim();
-      const image = document.getElementById("outImg").value.trim();
-      const rank = document.getElementById("outRank").value;
-      const unit = document.getElementById("outUnit").value;
-      const notes = document.getElementById("outNotes").value.trim();
-      if (!title) {
-        showToast("Vnesi naziv uniforme.");
-        return;
-      }
-      state.outfits.unshift({ id: "o-" + Date.now(), title, image, rank, unit, notes });
-      saveState();
-      showToast("Uniforma dodana.");
-    }
-
-    function deleteOutfit(id) {
-      if (!isCommand(getCurrentOfficer())) return;
-      state.outfits = state.outfits.filter(x => x.id !== id);
-      saveState();
-    }
-
-    function renderHandbook() {
-      const me = getCurrentOfficer();
-      const canEdit = isCommand(me);
-      const categories = ["Vse", "Javni red", "Hišni red na PP", "Postopki", "MDT & Poročila", "Prisilna sredstva", "Rop", "Disciplinska"];
-
-      const filtered = handbookFilter === "Vse"
-        ? state.rules
-        : state.rules.filter(r => r.category === handbookFilter);
-
-      return `
-        <div class="card">
-          <h2>SLPD Priročnik, postopki in predloge</h2>
-          <p class="muted">Filtriraj po kategorijah ali dodajaj/urejaj zapise (urejanje samo za COMMAND).</p>
-          <div class="row" style="margin-top:12px;">
-            ${categories.map(c => `
-              <button class="${handbookFilter === c ? "primary" : ""}" onclick="setHandbookFilter('${c}')">${c}</button>
-            `).join("")}
-          </div>
-        </div>
-
-        ${canEdit ? `
-          <div class="card">
-            <h3>Dodaj zapis v priročnik (COMMAND)</h3>
-            <div class="grid-2">
-              <div>
-                <label>Naslov pravila / postopka</label>
-                <input id="ruleTitle" placeholder="npr. Postopek ob zasledovanju" />
-              </div>
-              <div>
-                <label>Kategorija</label>
-                <select id="ruleCat">
-                  ${categories.filter(c => c !== "Vse").map(c => `<option value="${c}">${c}</option>`).join("")}
-                </select>
-              </div>
-            </div>
-            <label>Vsebina</label>
-            <textarea id="ruleContent" placeholder="Vnesi pravila, korake ali predlogo..."></textarea>
-            <div class="row" style="margin-top:12px;">
-              <button class="primary" onclick="addRule()">Dodaj v priročnik</button>
-            </div>
-          </div>
-        ` : ""}
-
-        <div class="card">
-          ${filtered.map(r => `
-            <div class="rule-item">
-              <div class="row" style="justify-content:space-between;margin-top:0;">
-                <div>
-                  <span class="badge gold">${escapeHtml(r.category)}</span>
-                  <h3 style="display:inline-block;margin-left:8px;">${escapeHtml(r.title)}</h3>
-                </div>
-                ${canEdit ? `<button class="warn" onclick="deleteRule('${r.id}')">Briši</button>` : ""}
-              </div>
-              <pre>${escapeHtml(r.content)}</pre>
-            </div>
-          `).join("") || `<p class="muted">V tej kategoriji še ni zapisov.</p>`}
-        </div>
-      `;
-    }
-
-    function setHandbookFilter(cat) {
-      handbookFilter = cat;
-      render();
-    }
-
-    function addRule() {
-      if (!isCommand(getCurrentOfficer())) return;
-      const title = document.getElementById("ruleTitle").value.trim();
-      const category = document.getElementById("ruleCat").value;
-      const content = document.getElementById("ruleContent").value.trim();
-      if (!title || !content) {
-        showToast("Vnesi naslov in vsebino.");
-        return;
-      }
-      state.rules.unshift({ id: "r-" + Date.now(), title, category, content });
-      saveState();
-      showToast("Zapis dodan v priročnik.");
-    }
-
-    function deleteRule(id) {
-      if (!isCommand(getCurrentOfficer())) return;
-      state.rules = state.rules.filter(r => r.id !== id);
-      saveState();
-    }
-
-    function renderAnnouncements() {
-      const me = getCurrentOfficer();
-      const canPost = Boolean(me);
-
-      return `
-        ${canPost ? `
-          <div class="card">
-            <h3>Novo obvestilo ali pohvala</h3>
-            <div class="grid-2">
-              <div>
-                <label>Tip</label>
-                <select id="annType">
-                  <option value="Obvestilo">Obvestilo</option>
-                  <option value="Pohvala">Pohvala</option>
-                </select>
-              </div>
-              <div>
-                <label>Naslov</label>
-                <input id="annTitle" placeholder="npr. Nočna patrulja ali pohvala za posredovanje" />
-              </div>
-            </div>
-            <label>Sporočilo</label>
-            <textarea id="annBody" placeholder="Napiši obvestilo ali pohvalo..."></textarea>
-            <div class="row" style="margin-top:12px;">
-              <button class="primary" onclick="addAnnouncement()">Objavi</button>
-            </div>
-          </div>
-        ` : `<div class="card"><p class="muted">Za objavo obvestil ali pohval se prijavi s svojo značko in PIN kodo.</p></div>`}
-
-        <div class="card">
-          <h3>Objave</h3>
-          ${state.announcements.map(a => `
-            <div class="rule-item">
-              <div class="row" style="justify-content:space-between;margin-top:0;">
-                <div>
-                  <span class="badge ${a.type === "Pohvala" ? "on" : ""}">${escapeHtml(a.type)}</span>
-                  <strong style="margin-left:8px;">${escapeHtml(a.title)}</strong>
-                </div>
-                <span class="muted">${escapeHtml(a.author)} • ${escapeHtml(a.date)}</span>
-              </div>
-              <p style="margin-top:8px;">${escapeHtml(a.body)}</p>
-            </div>
-          `).join("") || `<p class="muted">Ni objav.</p>`}
-        </div>
-      `;
-    }
-
-    function addAnnouncement() {
-      const me = getCurrentOfficer();
-      if (!me) return;
-      const type = document.getElementById("annType").value;
-      const title = document.getElementById("annTitle").value.trim();
-      const body = document.getElementById("annBody").value.trim();
-      if (!title || !body) {
-        showToast("Vnesi naslov in besedilo.");
-        return;
-      }
-      state.announcements.unshift({
-        id: "a-" + Date.now(),
-        type,
-        title,
-        body,
-        author: `${me.name} [${me.badge}]`,
-        date: new Date().toLocaleDateString("sl-SI")
-      });
-      saveState();
-      showToast("Objava shranjena.");
-    }
-
-    function renderFto() {
-      const me = getCurrentOfficer();
-      if (!isFto(me)) {
-        return `<div class="card"><p class="muted">Ta zavihek je namenjen le FTO inštruktorjem in poveljstvu.</p></div>`;
-      }
-
-      return `
-        <div class="card">
-          <h2>FTO Ocena kandidata (lestvica 1–5)</h2>
-          <div class="grid-2">
-            <div>
-              <label>Kandidat / značka</label>
-              <input id="ftoCadet" placeholder="npr. Matic Kovač [305]" />
-              <label>Vožnja vozila (1–5)</label>
-              <input id="ftoDrive" type="number" min="1" max="5" value="4" />
-              <label>Obravnava civilista (1–5)</label>
-              <input id="ftoCiv" type="number" min="1" max="5" value="4" />
-            </div>
-            <div>
-              <label>Komunikacija in radio (1–5)</label>
-              <input id="ftoRadio" type="number" min="1" max="5" value="4" />
-              <label>Taktični postopek (1–5)</label>
-              <input id="ftoTac" type="number" min="1" max="5" value="4" />
-            </div>
-          </div>
-          <label>Komentar inštruktorja</label>
-          <textarea id="ftoNotes" placeholder="Opombe s terena..."></textarea>
-          <div class="row" style="margin-top:12px;">
-            <button class="primary" onclick="saveFtoEval()">Shrani oceno</button>
-          </div>
-        </div>
-
-        <div class="card">
-          <h3>Evidenca FTO ocen</h3>
-          ${state.ftoEvaluations.map(ev => `
-            <div class="rule-item">
-              <div class="row" style="justify-content:space-between;margin-top:0;">
-                <strong>${escapeHtml(ev.cadet)}</strong>
-                <span class="badge gold">Povprečje: ${ev.avg} / 5</span>
-              </div>
-              <p class="muted" style="margin-top:4px;">Inštruktor: ${escapeHtml(ev.instructor)} • Vožnja: ${ev.drive}, Civilisti: ${ev.civ}, Radio: ${ev.radio}, Taktika: ${ev.tac}</p>
-              <p style="margin-top:6px;">${escapeHtml(ev.notes || "")}</p>
-            </div>
-          `).join("") || `<p class="muted">Še ni shranjenih ocen.</p>`}
-        </div>
-      `;
-    }
-
-    function saveFtoEval() {
-      const me = getCurrentOfficer();
-      if (!isFto(me)) return;
-      const cadet = document.getElementById("ftoCadet").value.trim();
-      const drive = clamp15(document.getElementById("ftoDrive").value);
-      const civ = clamp15(document.getElementById("ftoCiv").value);
-      const radio = clamp15(document.getElementById("ftoRadio").value);
-      const tac = clamp15(document.getElementById("ftoTac").value);
-      const notes = document.getElementById("ftoNotes").value.trim();
-      if (!cadet) {
-        showToast("Vnesi podatke kandidata.");
-        return;
-      }
-      const avg = ((drive + civ + radio + tac) / 4).toFixed(2);
-      state.ftoEvaluations.unshift({
-        id: "fto-" + Date.now(),
-        cadet,
-        drive,
-        civ,
-        radio,
-        tac,
-        avg,
-        notes,
-        instructor: `${me.name} [${me.badge}]`
-      });
-      saveState();
-      showToast("FTO ocena shranjena.");
-    }
-
-    function clamp15(val) {
-      const n = Number(val);
-      if (Number.isNaN(n)) return 3;
-      return Math.max(1, Math.min(5, Math.round(n)));
+    function canUseByMinRank(officer, minRank) {
+      if (!officer) return false;
+      if (hasCommand(officer)) return true;
+      return rankIndex(officer.rank) <= rankIndex(minRank);
     }
 
     function escapeHtml(str) {
@@ -1276,35 +584,775 @@
         .replace(/"/g, "&quot;");
     }
 
-    function escapeAttr(str) {
-      return String(str || "").replace(/"/g, "&quot;");
+    function setTab(tabId) {
+      state.activeTab = tabId;
+      saveState();
+      render();
+    }
+
+    function renderHeader() {
+      const officer = getCurrentOfficer();
+      const userBar = document.getElementById("userBar");
+
+      if (!officer) {
+        userBar.innerHTML = `
+          <span class="pill">Ni prijave</span>
+          <button class="btn btn-primary btn-sm" onclick="setTab('auth')">Prijava / Registracija</button>
+        `;
+      } else {
+        const cmdBadge = hasCommand(officer) ? `<span class="pill command">COMMAND</span>` : "";
+        const ftoBadge = hasFtoRole(officer) ? `<span class="pill fto">FTO</span>` : "";
+        const dutyBadge = officer.onDuty
+          ? `<span class="tag active">10-8 NA DOLŽNOSTI</span>`
+          : `<span class="tag off">10-7 IZVEN DOLŽNOSTI</span>`;
+
+        userBar.innerHTML = `
+          <span class="pill">#${escapeHtml(officer.badge)} · ${escapeHtml(officer.name)}</span>
+          <span class="pill">${escapeHtml(officer.rank)} · ${escapeHtml(officer.unit)}</span>
+          ${dutyBadge}
+          ${cmdBadge}
+          ${ftoBadge}
+          <button class="btn btn-ghost btn-sm" onclick="toggleDuty()">${officer.onDuty ? "10-7 Odjavi" : "10-8 Prijavi"}</button>
+          <button class="btn btn-danger btn-sm" onclick="logout()">Odjava</button>
+        `;
+      }
+
+      const tabs = [
+        { id: "overview", label: "Pregled & Dolžnost" },
+        { id: "roster", label: "Osebje & Čini" },
+        { id: "vehicles", label: "Vozni park" },
+        { id: "outfits", label: "Obleke" },
+        { id: "rules", label: "Pravila & Postopki" }
+      ];
+
+      if (hasFtoRole(officer)) {
+        tabs.push({ id: "fto", label: "FTO" });
+      }
+
+      if (!officer) {
+        tabs.push({ id: "auth", label: "Prijava / Registracija" });
+      }
+
+      const tabsBar = document.getElementById("tabsBar");
+      tabsBar.innerHTML = tabs
+        .map(t => `<button class="tab-btn ${state.activeTab === t.id ? "active" : ""}" onclick="setTab('${t.id}')">${t.label}</button>`)
+        .join("");
+    }
+
+    function handleRegister(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const name = String(fd.get("name") || "").trim();
+      const badge = String(fd.get("badge") || "").trim();
+      const discord = String(fd.get("discord") || "").trim();
+      const unit = String(fd.get("unit") || "PD");
+      const rank = String(fd.get("rank") || "Intern Officer");
+      const pin = String(fd.get("pin") || "").trim();
+
+      if (!name || !discord) {
+        showToast("Izpolni RP ime in Discord uporabniško ime.");
+        return;
+      }
+      if (!/^\d{3}$/.test(badge)) {
+        showToast("Značka mora imeti natanko 3 števke (npr. 223).");
+        return;
+      }
+      if (!/^\d{4}$/.test(pin)) {
+        showToast("PIN koda mora imeti natanko 4 števke.");
+        return;
+      }
+      if (state.officers.some(o => o.badge === badge)) {
+        showToast(`Značka #${badge} je že v uporabi.`);
+        return;
+      }
+
+      const isFirstUser = state.officers.length === 0;
+      const newOfficer = {
+        name,
+        badge,
+        discord,
+        unit,
+        rank: isFirstUser ? "Chief of Police" : rank,
+        pin,
+        onDuty: false,
+        isCommand: isFirstUser || COMMAND_RANKS.has(rank),
+        isFto: isFirstUser,
+        createdAt: new Date().toISOString()
+      };
+
+      state.officers.push(newOfficer);
+      state.sessionBadge = badge;
+      state.activeTab = "overview";
+      saveState();
+      render();
+      showToast(isFirstUser
+        ? "Registracija uspešna! Kot prvi član si prejel COMMAND pravice."
+        : `Registriran policist #${badge} (${newOfficer.name}).`);
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const badge = String(fd.get("badge") || "").trim();
+      const pin = String(fd.get("pin") || "").trim();
+
+      const found = state.officers.find(o => o.badge === badge && o.pin === pin);
+      if (!found) {
+        showToast("Napačna 3-mestna značka ali 4-mestna PIN koda.");
+        return;
+      }
+
+      state.sessionBadge = found.badge;
+      state.activeTab = "overview";
+      saveState();
+      render();
+      showToast(`Dobrodošel nazaj, #${found.badge} ${found.name}.`);
+    }
+
+    function logout() {
+      state.sessionBadge = null;
+      if (state.activeTab === "fto") state.activeTab = "overview";
+      saveState();
+      render();
+      showToast("Odjavljen iz portala.");
+    }
+
+    function toggleDuty() {
+      const officer = getCurrentOfficer();
+      if (!officer) {
+        showToast("Najprej se prijavi ali registriraj.");
+        setTab("auth");
+        return;
+      }
+      officer.onDuty = !officer.onDuty;
+      state.dutyLogs.unshift({
+        id: "log-" + Date.now(),
+        badge: officer.badge,
+        name: officer.name,
+        unit: officer.unit,
+        status: officer.onDuty ? "10-8 Na dolžnosti" : "10-7 Izven dolžnosti",
+        time: new Date().toLocaleString("sl-SI")
+      });
+      state.dutyLogs = state.dutyLogs.slice(0, 40);
+      saveState();
+      render();
+      showToast(officer.onDuty ? "Status posodobljen: 10-8 Na dolžnosti." : "Status posodobljen: 10-7 Izven dolžnosti.");
+    }
+
+    function renderAuthTab() {
+      const isEmpty = state.officers.length === 0;
+      return `
+        ${isEmpty ? `
+          <div class="banner-notice">
+            <strong>Prvi zagon portala:</strong> V bazi še ni registriranega policista. Prvi registrirani uporabnik avtomatsko prejme poveljniške pravice (<strong>COMMAND</strong>).
+          </div>
+        ` : ""}
+        <div class="grid grid-2">
+          <div class="card">
+            <h2>Registracija novega policista</h2>
+            <p class="muted">3-mestna značka (brez B ali L) in 4-mestna PIN koda za prijavo.</p>
+            <form class="form-grid" onsubmit="handleRegister(event)">
+              <label>
+                RP ime in priimek
+                <input name="name" type="text" placeholder="npr. Luka Novak" required />
+              </label>
+              <label>
+                3-mestna značka
+                <input name="badge" type="text" maxlength="3" pattern="\\d{3}" placeholder="223" required />
+              </label>
+              <label>
+                Discord ime
+                <input name="discord" type="text" placeholder="npr. lukanovak" required />
+              </label>
+              <label>
+                Enota
+                <select name="unit">
+                  ${UNITS.map(u => `<option value="${u}">${u}</option>`).join("")}
+                </select>
+              </label>
+              <label>
+                Čin
+                <select name="rank">
+                  ${RANKS.map(r => `<option value="${r}" ${r === "Intern Officer" ? "selected" : ""}>${r}</option>`).join("")}
+                </select>
+              </label>
+              <label>
+                4-mestna PIN koda
+                <input name="pin" type="password" maxlength="4" pattern="\\d{4}" placeholder="1234" required />
+              </label>
+              <div style="grid-column: 1 / -1; margin-top: 4px;">
+                <button class="btn btn-primary" type="submit">Ustvari profil</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <h2>Prijava obstoječega policista</h2>
+            <p class="muted">Vpiši svojo 3-mestno značko in 4-mestno PIN kodo.</p>
+            <form class="form-grid" onsubmit="handleLogin(event)">
+              <label>
+                3-mestna značka
+                <input name="badge" type="text" maxlength="3" pattern="\\d{3}" placeholder="223" required />
+              </label>
+              <label>
+                4-mestna PIN koda
+                <input name="pin" type="password" maxlength="4" pattern="\\d{4}" placeholder="1234" required />
+              </label>
+              <div style="grid-column: 1 / -1; margin-top: 4px;">
+                <button class="btn btn-success" type="submit">Prijavi se</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderOverviewTab() {
+      const officer = getCurrentOfficer();
+      const activeCount = state.officers.filter(o => o.onDuty).length;
+      const availableVehicles = state.vehicles.filter(v => v.status === "Na voljo").length;
+
+      return `
+        <div class="grid grid-4" style="margin-bottom: 16px;">
+          <div class="card">
+            <div class="muted">Aktivni na dolžnosti (10-8)</div>
+            <div class="stat-num">${activeCount}</div>
+          </div>
+          <div class="card">
+            <div class="muted">Registrirano osebje</div>
+            <div class="stat-num">${state.officers.length}</div>
+          </div>
+          <div class="card">
+            <div class="muted">Prosta vozila</div>
+            <div class="stat-num">${availableVehicles} / ${state.vehicles.length}</div>
+          </div>
+          <div class="card">
+            <div class="muted">Aktivna pravila</div>
+            <div class="stat-num">${state.rules.length}</div>
+          </div>
+        </div>
+
+        <div class="grid grid-2">
+          <div class="card">
+            <h2>Hitri nadzor dolžnosti</h2>
+            ${officer ? `
+              <p class="muted">Prijavljen kot <strong>#${escapeHtml(officer.badge)} ${escapeHtml(officer.name)}</strong> (${escapeHtml(officer.rank)} · ${escapeHtml(officer.unit)}).</p>
+              <div style="margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap;">
+                <button class="btn ${officer.onDuty ? "btn-danger" : "btn-success"}" onclick="toggleDuty()">
+                  ${officer.onDuty ? "Preklopi v 10-7 (Izven dolžnosti)" : "Preklopi v 10-8 (Na dolžnosti)"}
+                </button>
+              </div>
+            ` : `
+              <p class="muted">Za menjavo statusa 10-8 / 10-7 se prijavi ali registriraj.</p>
+              <div style="margin-top: 12px;">
+                <button class="btn btn-primary" onclick="setTab('auth')">Odpri prijavo / registracijo</button>
+              </div>
+            `}
+          </div>
+
+          <div class="card">
+            <h2>Zadnji dnevniki dolžnosti</h2>
+            ${state.dutyLogs.length === 0 ? `<p class="muted">Še ni zabeleženih sprememb statusa.</p>` : `
+              <table>
+                <thead>
+                  <tr><th>Čas</th><th>Policist</th><th>Status</th></tr>
+                </thead>
+                <tbody>
+                  ${state.dutyLogs.slice(0, 6).map(l => `
+                    <tr>
+                      <td class="muted">${escapeHtml(l.time)}</td>
+                      <td>#${escapeHtml(l.badge)} ${escapeHtml(l.name)} (${escapeHtml(l.unit)})</td>
+                      <td>${escapeHtml(l.status)}</td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function updateOfficerByCommand(badge, field, value) {
+      if (!hasCommand()) {
+        showToast("Samo COMMAND lahko spreminja čine, enote in vloge.");
+        return;
+      }
+      const target = state.officers.find(o => o.badge === badge);
+      if (!target) return;
+
+      if (field === "rank") {
+        target.rank = value;
+        if (COMMAND_RANKS.has(value)) target.isCommand = true;
+      } else if (field === "unit") {
+        target.unit = value;
+      } else if (field === "isCommand") {
+        target.isCommand = Boolean(value);
+      } else if (field === "isFto") {
+        target.isFto = Boolean(value);
+      }
+      saveState();
+      render();
+      showToast(`Posodobljen profil #${badge}.`);
+    }
+
+    function renderRosterTab() {
+      const cmd = hasCommand();
+      const sorted = [...state.officers].sort((a, b) => rankIndex(a.rank) - rankIndex(b.rank));
+
+      return `
+        <div class="card">
+          <h2>Osebje & Čini SLPD</h2>
+          <p class="muted">Hierarhija 13 činov od Chief of Police do Intern Officer. Urejanje čin/enota/FTO/COMMAND je na voljo poveljstvu (COMMAND).</p>
+          ${sorted.length === 0 ? `
+            <p class="muted" style="margin-top: 12px;">Trenutno ni registriranih policistov.</p>
+          ` : `
+            <table>
+              <thead>
+                <tr>
+                  <th>Značka</th>
+                  <th>Ime</th>
+                  <th>Discord</th>
+                  <th>Enota</th>
+                  <th>Čin</th>
+                  <th>Status</th>
+                  <th>Vloge</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${sorted.map(o => `
+                  <tr>
+                    <td><strong>#${escapeHtml(o.badge)}</strong></td>
+                    <td>${escapeHtml(o.name)}</td>
+                    <td class="muted">${escapeHtml(o.discord)}</td>
+                    <td>
+                      ${cmd ? `
+                        <select onchange="updateOfficerByCommand('${o.badge}', 'unit', this.value)">
+                          ${UNITS.map(u => `<option value="${u}" ${o.unit === u ? "selected" : ""}>${u}</option>`).join("")}
+                        </select>
+                      ` : escapeHtml(o.unit)}
+                    </td>
+                    <td>
+                      ${cmd ? `
+                        <select onchange="updateOfficerByCommand('${o.badge}', 'rank', this.value)">
+                          ${RANKS.map(r => `<option value="${r}" ${o.rank === r ? "selected" : ""}>${r}</option>`).join("")}
+                        </select>
+                      ` : escapeHtml(o.rank)}
+                    </td>
+                    <td>
+                      <span class="tag ${o.onDuty ? "active" : "off"}">${o.onDuty ? "10-8" : "10-7"}</span>
+                    </td>
+                    <td>
+                      ${cmd ? `
+                        <div class="row-actions">
+                          <label style="flex-direction: row; align-items: center; gap: 4px; color: var(--text);">
+                            <input type="checkbox" ${hasFtoRole(o) ? "checked" : ""} onchange="updateOfficerByCommand('${o.badge}', 'isFto', this.checked)" /> FTO
+                          </label>
+                          <label style="flex-direction: row; align-items: center; gap: 4px; color: var(--text);">
+                            <input type="checkbox" ${hasCommand(o) ? "checked" : ""} onchange="updateOfficerByCommand('${o.badge}', 'isCommand', this.checked)" /> CMD
+                          </label>
+                        </div>
+                      ` : `
+                        ${hasCommand(o) ? `<span class="tag" style="color:#fde047;">COMMAND</span>` : ""}
+                        ${hasFtoRole(o) ? `<span class="tag">FTO</span>` : ""}
+                      `}
+                    </td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          `}
+        </div>
+      `;
+    }
+
+    function addVehicle(e) {
+      e.preventDefault();
+      if (!hasCommand()) return showToast("Samo COMMAND lahko dodaja vozila.");
+      const fd = new FormData(e.target);
+      state.vehicles.push({
+        id: "v-" + Date.now(),
+        name: String(fd.get("name") || "").trim(),
+        unit: String(fd.get("unit") || "PD"),
+        minRank: String(fd.get("minRank") || "Intern Officer"),
+        plate: String(fd.get("plate") || "").trim() || "SLPD-NEW",
+        status: "Na voljo"
+      });
+      saveState();
+      render();
+      showToast("Dodano novo službeno vozilo.");
+    }
+
+    function toggleVehicleStatus(id) {
+      const officer = getCurrentOfficer();
+      const v = state.vehicles.find(item => item.id === id);
+      if (!v) return;
+      if (!officer || !canUseByMinRank(officer, v.minRank)) {
+        showToast(`Ta čin nima dostopa do vozila (${minRankText(v.minRank)}).`);
+        return;
+      }
+      v.status = v.status === "Na voljo" ? "V uporabi" : "Na voljo";
+      saveState();
+      render();
+      showToast(`Status vozila ${v.name}: ${v.status}.`);
+    }
+
+    function minRankText(minRank) {
+      return `min. čin ${minRank}`;
+    }
+
+    function deleteVehicle(id) {
+      if (!hasCommand()) return showToast("Samo COMMAND lahko briše vozila.");
+      state.vehicles = state.vehicles.filter(v => v.id !== id);
+      saveState();
+      render();
+      showToast("Vozilo odstranjeno.");
+    }
+
+    function renderVehiclesTab() {
+      const officer = getCurrentOfficer();
+      const cmd = hasCommand(officer);
+
+      return `
+        <div class="grid">
+          <div class="card">
+            <h2>Vozni park SLPD</h2>
+            <p class="muted">Vsako vozilo je vezano na enoto in minimalni čin.</p>
+            <table>
+              <thead>
+                <tr><th>Vozilo</th><th>Tablica</th><th>Enota</th><th>Zahtevan čin</th><th>Status</th><th>Dejanja</th></tr>
+              </thead>
+              <tbody>
+                ${state.vehicles.map(v => {
+                  const allowed = canUseByMinRank(officer, v.minRank);
+                  return `
+                    <tr>
+                      <td><strong>${escapeHtml(v.name)}</strong></td>
+                      <td class="muted">${escapeHtml(v.plate)}</td>
+                      <td><span class="tag">${escapeHtml(v.unit)}</span></td>
+                      <td>${escapeHtml(v.minRank)}</td>
+                      <td><span class="tag ${v.status === "Na voljo" ? "active" : "off"}">${escapeHtml(v.status)}</span></td>
+                      <td>
+                        <div class="row-actions">
+                          <button class="btn btn-ghost btn-sm" ${!allowed ? "disabled" : ""} onclick="toggleVehicleStatus('${v.id}')">
+                            ${v.status === "Na voljo" ? "Prevzemi" : "Vrni"}
+                          </button>
+                          ${cmd ? `<button class="btn btn-danger btn-sm" onclick="deleteVehicle('${v.id}')">Briši</button>` : ""}
+                        </div>
+                      </td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+
+          ${cmd ? `
+            <div class="card">
+              <h2>Dodaj službeno vozilo (COMMAND)</h2>
+              <form class="form-grid" onsubmit="addVehicle(event)">
+                <label>Naziv vozila <input name="name" type="text" required placeholder="npr. SLPD SUV" /></label>
+                <label>Registrska / oznaka <input name="plate" type="text" required placeholder="SLPD-112" /></label>
+                <label>Enota <select name="unit">${UNITS.map(u => `<option value="${u}">${u}</option>`).join("")}</select></label>
+                <label>Minimalni čin <select name="minRank">${RANKS.map(r => `<option value="${r}">${r}</option>`).join("")}</select></label>
+                <div style="grid-column: 1 / -1;">
+                  <button class="btn btn-primary" type="submit">Dodaj vozilo</button>
+                </div>
+              </form>
+            </div>
+          ` : ""}
+        </div>
+      `;
+    }
+
+    function addOutfit(e) {
+      e.preventDefault();
+      if (!hasCommand()) return showToast("Samo COMMAND lahko dodaja obleke.");
+      const fd = new FormData(e.target);
+      state.outfits.push({
+        id: "o-" + Date.now(),
+        name: String(fd.get("name") || "").trim(),
+        unit: String(fd.get("unit") || "PD"),
+        minRank: String(fd.get("minRank") || "Intern Officer"),
+        notes: String(fd.get("notes") || "").trim()
+      });
+      saveState();
+      render();
+      showToast("Dodana nova predpisana obleka.");
+    }
+
+    function deleteOutfit(id) {
+      if (!hasCommand()) return showToast("Samo COMMAND lahko briše obleke.");
+      state.outfits = state.outfits.filter(o => o.id !== id);
+      saveState();
+      render();
+      showToast("Obleka odstranjena.");
+    }
+
+    function renderOutfitsTab() {
+      const cmd = hasCommand();
+      return `
+        <div class="grid">
+          <div class="card">
+            <h2>Predpisane policijske obleke</h2>
+            <p class="muted">Na dolžnosti in sestankih se nosi modra uniforma skladno s činom in enoto.</p>
+            <div class="grid grid-2" style="margin-top: 12px;">
+              ${state.outfits.map(o => `
+                <div class="card" style="background: var(--bg-card-2);">
+                  <div style="display:flex; justify-content:space-between; align-items:start; gap:8px;">
+                    <h3>${escapeHtml(o.name)}</h3>
+                    <span class="tag">${escapeHtml(o.unit)}</span>
+                  </div>
+                  <p class="muted">Minimalni čin: <strong>${escapeHtml(o.minRank)}</strong></p>
+                  <p class="pre-text">${escapeHtml(o.notes)}</p>
+                  ${cmd ? `<div style="margin-top:10px;"><button class="btn btn-danger btn-sm" onclick="deleteOutfit('${o.id}')">Briši</button></div>` : ""}
+                </div>
+              `).join("")}
+            </div>
+          </div>
+
+          ${cmd ? `
+            <div class="card">
+              <h2>Dodaj obleko (COMMAND)</h2>
+              <form class="form-grid" onsubmit="addOutfit(event)">
+                <label>Naziv obleke <input name="name" type="text" required placeholder="npr. Zimska modra uniforma" /></label>
+                <label>Enota <select name="unit">${UNITS.map(u => `<option value="${u}">${u}</option>`).join("")}</select></label>
+                <label>Minimalni čin <select name="minRank">${RANKS.map(r => `<option value="${r}">${r}</option>`).join("")}</select></label>
+                <label style="grid-column: 1 / -1;">Opis / opombe <textarea name="notes" required placeholder="Podrobnosti o oblačilu..."></textarea></label>
+                <div style="grid-column: 1 / -1;">
+                  <button class="btn btn-primary" type="submit">Shrani obleko</button>
+                </div>
+              </form>
+            </div>
+          ` : ""}
+        </div>
+      `;
+    }
+
+    function addRule(e) {
+      e.preventDefault();
+      if (!hasCommand()) return showToast("Samo COMMAND lahko dodaja pravila.");
+      const fd = new FormData(e.target);
+      state.rules.push({
+        id: "r-" + Date.now(),
+        category: String(fd.get("category") || "Postopki").trim(),
+        title: String(fd.get("title") || "").trim(),
+        content: String(fd.get("content") || "").trim()
+      });
+      saveState();
+      render();
+      showToast("Dodano novo pravilo / postopek.");
+    }
+
+    function deleteRule(id) {
+      if (!hasCommand()) return showToast("Samo COMMAND lahko briše pravila.");
+      state.rules = state.rules.filter(r => r.id !== id);
+      saveState();
+      render();
+      showToast("Pravilo odstranjeno.");
+    }
+
+    function renderRulesTab() {
+      const cmd = hasCommand();
+      return `
+        <div class="grid">
+          <div class="card">
+            <h2>Pravila & Postopki SLPD</h2>
+            <p class="muted">Radijski kodi, prisilna sredstva, postopki ob intervencijah in interni pravilnik.</p>
+            <div class="grid" style="margin-top: 12px;">
+              ${state.rules.map(r => `
+                <div class="card" style="background: var(--bg-card-2);">
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                    <h3>${escapeHtml(r.title)}</h3>
+                    <span class="tag">${escapeHtml(r.category)}</span>
+                  </div>
+                  <div class="pre-text">${escapeHtml(r.content)}</div>
+                  ${cmd ? `<div style="margin-top:10px;"><button class="btn btn-danger btn-sm" onclick="deleteRule('${r.id}')">Briši pravilo</button></div>` : ""}
+                </div>
+              `).join("")}
+            </div>
+          </div>
+
+          ${cmd ? `
+            <div class="card">
+              <h2>Dodaj novo pravilo (COMMAND)</h2>
+              <form class="form-grid" onsubmit="addRule(event)">
+                <label>Kategorija <input name="category" type="text" required placeholder="npr. Prometna" /></label>
+                <label>Naslov <input name="title" type="text" required placeholder="npr. Postopek ob zasledovanju" /></label>
+                <label style="grid-column: 1 / -1;">Vsebina <textarea name="content" required placeholder="Vnesi točke pravilnika..."></textarea></label>
+                <div style="grid-column: 1 / -1;">
+                  <button class="btn btn-primary" type="submit">Objavi pravilo</button>
+                </div>
+              </form>
+            </div>
+          ` : ""}
+        </div>
+      `;
+    }
+
+    function assignFtoCandidate(e) {
+      e.preventDefault();
+      if (!hasCommand()) return showToast("Samo COMMAND lahko dodeljuje kandidate na FTO.");
+      const fd = new FormData(e.target);
+      const cadetBadge = String(fd.get("cadetBadge") || "");
+      const ftoBadge = String(fd.get("ftoBadge") || "");
+      if (!cadetBadge || !ftoBadge) return;
+
+      state.ftoAssignments.unshift({
+        id: "fto-a-" + Date.now(),
+        cadetBadge,
+        ftoBadge,
+        assignedAt: new Date().toLocaleDateString("sl-SI")
+      });
+      saveState();
+      render();
+      showToast(`Dodan kandidat #${cadetBadge} k inštruktorju #${ftoBadge}.`);
+    }
+
+    function addFtoEvaluation(e) {
+      e.preventDefault();
+      const evaluator = getCurrentOfficer();
+      if (!hasFtoRole(evaluator)) return showToast("Nimaš FTO vloge.");
+
+      const fd = new FormData(e.target);
+      const cadetBadge = String(fd.get("cadetBadge") || "");
+      const driving = Number(fd.get("driving"));
+      const civ = Number(fd.get("civ"));
+      const radio = Number(fd.get("radio"));
+      const tactics = Number(fd.get("tactics"));
+      const notes = String(fd.get("notes") || "").trim();
+
+      const avg = ((driving + civ + radio + tactics) / 4).toFixed(2);
+      state.ftoEvaluations.unshift({
+        id: "fto-e-" + Date.now(),
+        cadetBadge,
+        evaluatorBadge: evaluator.badge,
+        driving,
+        civ,
+        radio,
+        tactics,
+        avg,
+        notes,
+        date: new Date().toLocaleDateString("sl-SI")
+      });
+      saveState();
+      render();
+      showToast(`Ocena vpisana (povprečje ${avg} / 5).`);
+    }
+
+    function renderFtoTab() {
+      const officer = getCurrentOfficer();
+      if (!hasFtoRole(officer)) {
+        return `<div class="card"><h2>Dostop zavrnjen</h2><p class="muted">Zavihek FTO je na voljo samo policistom z dodeljeno vlogo FTO ali COMMAND.</p></div>`;
+      }
+
+      const cmd = hasCommand(officer);
+      const findName = b => {
+        const found = state.officers.find(o => o.badge === b);
+        return found ? `#${found.badge} ${found.name}` : `#${b}`;
+      };
+
+      return `
+        <div class="grid">
+          ${cmd ? `
+            <div class="card">
+              <h2>Dodeli kandidata na FTO usposabljanje (COMMAND)</h2>
+              <form class="form-grid" onsubmit="assignFtoCandidate(event)">
+                <label>
+                  Kandidat
+                  <select name="cadetBadge">
+                    ${state.officers.map(o => `<option value="${o.badge}">#${o.badge} ${o.name} (${o.rank})</option>`).join("")}
+                  </select>
+                </label>
+                <label>
+                  FTO inštruktor
+                  <select name="ftoBadge">
+                    ${state.officers.filter(o => hasFtoRole(o)).map(o => `<option value="${o.badge}">#${o.badge} ${o.name}</option>`).join("")}
+                  </select>
+                </label>
+                <div style="grid-column: 1 / -1;">
+                  <button class="btn btn-primary" type="submit">Dodeli kandidata</button>
+                </div>
+              </form>
+            </div>
+          ` : ""}
+
+          <div class="card">
+            <h2>Vpis FTO ocene (lestvica 1–5)</h2>
+            <form class="form-grid" onsubmit="addFtoEvaluation(event)">
+              <label>
+                Kandidat
+                <select name="cadetBadge">
+                  ${state.officers.map(o => `<option value="${o.badge}">#${o.badge} ${o.name}</option>`).join("")}
+                </select>
+              </label>
+              <label>Vožnja (1–5) <input name="driving" type="number" min="1" max="5" value="4" required /></label>
+              <label>Obravnava civilista (1–5) <input name="civ" type="number" min="1" max="5" value="4" required /></label>
+              <label>Komunikacija & radio (1–5) <input name="radio" type="number" min="1" max="5" value="4" required /></label>
+              <label>Taktični postopek (1–5) <input name="tactics" type="number" min="1" max="5" value="4" required /></label>
+              <label style="grid-column: 1 / -1;">Komentar inštruktorja <textarea name="notes" placeholder="Kratka ocena dela na terenu..."></textarea></label>
+              <div style="grid-column: 1 / -1;">
+                <button class="btn btn-success" type="submit">Shrani oceno</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <h2>Dodelitve in ocene FTO</h2>
+            ${state.ftoAssignments.length > 0 ? `
+              <p class="muted" style="margin-bottom:8px;"><strong>Dodelitve:</strong> ${state.ftoAssignments.map(a => `${findName(a.cadetBadge)} → ${findName(a.ftoBadge)}`).join(" | ")}</p>
+            ` : ""}
+            ${state.ftoEvaluations.length === 0 ? `<p class="muted">Še ni vpisanih FTO ocen.</p>` : `
+              <table>
+                <thead>
+                  <tr><th>Datum</th><th>Kandidat</th><th>Inštruktor</th><th>Povprečje</th><th>Opombe</th></tr>
+                </thead>
+                <tbody>
+                  ${state.ftoEvaluations.map(ev => `
+                    <tr>
+                      <td class="muted">${escapeHtml(ev.date)}</td>
+                      <td>${escapeHtml(findName(ev.cadetBadge))}</td>
+                      <td>${escapeHtml(findName(ev.evaluatorBadge))}</td>
+                      <td><strong>${escapeHtml(ev.avg)} / 5</strong></td>
+                      <td>${escapeHtml(ev.notes || "-")}</td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            `}
+          </div>
+        </div>
+      `;
     }
 
     function render() {
-      renderTopbar();
-      document.querySelectorAll(".tab-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.tab === activeTab);
-      });
-
-      const target = document.getElementById("appContent");
-      if (activeTab === "dashboard") target.innerHTML = renderDashboard();
-      else if (activeTab === "roster") target.innerHTML = renderRoster();
-      else if (activeTab === "fleet") target.innerHTML = renderFleet();
-      else if (activeTab === "outfits") target.innerHTML = renderOutfits();
-      else if (activeTab === "handbook") target.innerHTML = renderHandbook();
-      else if (activeTab === "announcements") target.innerHTML = renderAnnouncements();
-      else if (activeTab === "fto") target.innerHTML = renderFto();
+      renderHeader();
+      const app = document.getElementById("appContent");
+      switch (state.activeTab) {
+        case "auth":
+          app.innerHTML = renderAuthTab();
+          break;
+        case "roster":
+          app.innerHTML = renderRosterTab();
+          break;
+        case "vehicles":
+          app.innerHTML = renderVehiclesTab();
+          break;
+        case "outfits":
+          app.innerHTML = renderOutfitsTab();
+          break;
+        case "rules":
+          app.innerHTML = renderRulesTab();
+          break;
+        case "fto":
+          app.innerHTML = renderFtoTab();
+          break;
+        case "overview":
+        default:
+          app.innerHTML = renderOverviewTab();
+          break;
+      }
     }
-
-    document.getElementById("mainNav").addEventListener("click", (e) => {
-      const btn = e.target.closest(".tab-btn");
-      if (!btn) return;
-      activeTab = btn.dataset.tab;
-      render();
-    });
-
-    const rankSelect = document.getElementById("regRank");
-    rankSelect.innerHTML = RANKS.map(r => `<option value="${r}">${r}</option>`).join("");
 
     render();
   </script>
