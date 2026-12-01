@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -95,7 +96,6 @@
     <!-- Glava portala -->
     <header class="bg-[#070d14]/95 border-b border-pd-border sticky top-[37px] z-30 backdrop-blur-md">
         <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-            <!-- Logotip / Domov -->
             <button type="button" data-action="navigate" data-target="domov" class="flex items-center gap-3 text-left group shrink-0">
                 <div class="w-10 h-10 rounded-full bg-gradient-to-br from-[#0d2b45] to-[#06101a] border-2 border-pd-cyan flex items-center justify-center shadow-lg shadow-pd-cyan/20 group-hover:scale-105 transition">
                     <i data-lucide="shield" class="w-5 h-5 text-pd-cyan"></i>
@@ -236,7 +236,6 @@
                         Uradni interni portal enote SLPD: evidenca zaposlenih v živo, pravila in priročnik, vozni park po činih, katalog oblek ter zaščiten FTO inštruktorski modul.
                     </p>
 
-                    <!-- Ko ni prijavljen -->
                     <div id="heroGuestActions" class="flex flex-wrap items-center gap-3 mb-6">
                         <button type="button" data-action="open-auth" data-tab="login" class="px-5 py-3 rounded-lg bg-pd-cyan hover:bg-pd-cyanDark text-black font-mono font-extrabold text-xs uppercase tracking-wider flex items-center gap-2 transition">
                             <i data-lucide="badge-check" class="w-4 h-4"></i>
@@ -252,7 +251,6 @@
                         </button>
                     </div>
 
-                    <!-- Ko je prijavljen -->
                     <div id="heroSessionBox" class="hidden mb-6 p-4 rounded-xl bg-pd-cyan/10 border border-pd-cyan/40 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                         <div>
                             <div class="flex flex-wrap items-center gap-2">
@@ -273,7 +271,6 @@
                         </div>
                     </div>
 
-                    <!-- Radio & Discord vrstica -->
                     <div class="pt-4 border-t border-pd-border/80 flex flex-wrap items-center justify-between gap-3 text-xs font-mono text-pd-muted">
                         <span>radio: samo 3-mestna številka • brez B / L</span>
                         <div class="flex flex-wrap items-center gap-2">
@@ -292,7 +289,7 @@
                 </div>
             </div>
 
-            <!-- Števci v živo (začnejo na 0 za zaposlene, 10-8, obvestila in pohvale/opomine) -->
+            <!-- Števci v živo -->
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
                 <button type="button" data-action="navigate" data-target="zaposleni" class="text-left bg-pd-card hover:bg-pd-cardHover border border-pd-border rounded-xl p-4 sm:p-5 transition">
                     <div class="flex items-center justify-between text-pd-cyan mb-2">
@@ -331,7 +328,6 @@
                 </button>
             </div>
 
-            <!-- Zadnja obvestila na domači strani -->
             <div class="space-y-3">
                 <div class="flex items-center justify-between">
                     <h2 class="text-lg sm:text-xl font-black italic uppercase text-white">ZADNJA OBVESTILA</h2>
@@ -441,7 +437,6 @@
                 </div>
             </div>
 
-            <!-- Hierarhija 13 činov -->
             <div class="bg-pd-card border border-pd-border rounded-xl p-4 sm:p-5">
                 <div class="text-xs font-mono font-bold text-pd-cyan uppercase tracking-wider mb-3">
                     // HIERARHIJA ČINOV SLPD (1–13) · COMMAND: CHIEF OF POLICE, LIEUTENANT, SERGEANT, SUPERVISOR
@@ -518,7 +513,7 @@
             <div id="commendationsContainer" class="space-y-3"></div>
         </section>
 
-        <!-- FTO (VIDEN IN DOSTOPEN SAMO Z VLOGO FTO) -->
+        <!-- FTO -->
         <section id="sec-fto" class="hidden space-y-6">
             <div id="ftoAccessDenied" class="bg-pd-card border border-red-500/40 rounded-2xl p-8 text-center space-y-3">
                 <div class="w-12 h-12 rounded-full bg-red-500/15 border border-red-500/40 flex items-center justify-center mx-auto text-red-400">
@@ -539,7 +534,6 @@
                     </span>
                 </div>
 
-                <!-- COMMAND: Označevanje policista/kadeta na usposabljanju -->
                 <div id="ftoAssignBox" class="hidden bg-pd-card border border-pd-amber/40 rounded-2xl p-5 space-y-4">
                     <div class="flex items-center justify-between border-b border-pd-border pb-3">
                         <div>
@@ -567,13 +561,11 @@
                     </form>
                 </div>
 
-                <!-- Aktivni na usposabljanju -->
                 <div class="space-y-3">
                     <h3 class="font-mono text-xs text-pd-cyan uppercase font-bold tracking-wider">// DODELJENI NA USPOSABLJANJU</h3>
                     <div id="ftoAssignmentsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
                 </div>
 
-                <!-- Ocenjevalni obrazec 1-5 -->
                 <div class="bg-pd-card border border-pd-border rounded-2xl p-5 sm:p-6 space-y-5">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-pd-border pb-4">
                         <div>
@@ -620,7 +612,6 @@
                     </form>
                 </div>
 
-                <!-- Shranjene ocene -->
                 <div class="space-y-3">
                     <h3 class="font-mono text-xs text-pd-cyan uppercase font-bold tracking-wider">// ZGODOVINA FTO OCEN</h3>
                     <div id="ftoEvaluationsContainer" class="space-y-3"></div>
@@ -636,7 +627,7 @@
             <span>SLPD // SLOLINE POLICE DEPARTMENT — INTERNI PORTAL</span>
             <div class="flex items-center gap-2">
                 <span id="storageStatusDot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                <span id="storageStatusText">Lokalni + cloud pomnilnik aktiven</span>
+                <span id="storageStatusText">Povezovanje s Supabase...</span>
             </div>
         </div>
     </footer>
@@ -760,7 +751,15 @@
         (function () {
             "use strict";
 
-            // 13 činov v natančnem vrstnem redu od najvišjega do najnižjega
+            // =========================================================================
+            // VSTAVI SVOJA SUPABASE PODATKA TUKAJ (Project Settings -> Data API / API Keys)
+            // =========================================================================
+            const SUPABASE_URL = "TVOJ_SUPABASE_PROJECT_URL";
+            const SUPABASE_ANON_KEY = "TVOJ_SUPABASE_ANON_KEY";
+            const SUPABASE_TABLE = "slpd_portal_sync";
+            const SUPABASE_ROW_ID = "main";
+            // =========================================================================
+
             const RANKS = [
                 "Chief of Police",
                 "Lieutenant",
@@ -795,11 +794,10 @@
             ];
 
             const STORAGE_KEY = "slpd_portal_state_v1";
+            const SESSION_BADGE_KEY = "slpd_logged_badge_v1";
 
-            // Začetno stanje (začetni števci na 0 za zaposlene, 10-8, obvestila in pohvale/opomine)
             function createInitialState() {
                 return {
-                    currentUserId: null,
                     activeSection: "domov",
                     officers: [],
                     announcements: [],
@@ -1016,14 +1014,46 @@
                 };
             }
 
-            let state = loadState();
+            let state = loadLocalState();
+            let loggedBadge = loadLoggedBadge();
             let ftoCriteriaWorking = DEFAULT_FTO_CRITERIA.map(function (label) {
                 return { label: label, score: 3 };
             });
             let pendingImageDataUrl = "";
             let editContext = null;
+            let supabaseClient = null;
+            let isApplyingRemote = false;
+            let saveQueue = Promise.resolve();
 
-            function loadState() {
+            function isSupabaseConfigured() {
+                return (
+                    typeof SUPABASE_URL === "string" &&
+                    SUPABASE_URL.startsWith("https://") &&
+                    SUPABASE_URL.indexOf("TVOJ_") === -1 &&
+                    typeof SUPABASE_ANON_KEY === "string" &&
+                    SUPABASE_ANON_KEY.length > 20 &&
+                    SUPABASE_ANON_KEY.indexOf("TVOJ_") === -1 &&
+                    window.supabase &&
+                    typeof window.supabase.createClient === "function"
+                );
+            }
+
+            function setSyncStatus(mode, text) {
+                const dot = document.getElementById("storageStatusDot");
+                const lbl = document.getElementById("storageStatusText");
+                if (lbl) lbl.textContent = text;
+                if (dot) {
+                    dot.className = "w-2 h-2 rounded-full " + (
+                        mode === "live"
+                            ? "bg-emerald-500 animate-pulse"
+                            : mode === "warn"
+                                ? "bg-amber-400"
+                                : "bg-sky-400"
+                    );
+                }
+            }
+
+            function loadLocalState() {
                 try {
                     const raw = localStorage.getItem(STORAGE_KEY);
                     if (!raw) return createInitialState();
@@ -1031,22 +1061,160 @@
                     const base = createInitialState();
                     return Object.assign(base, parsed);
                 } catch (err) {
-                    console.warn("Napaka pri branju localStorage, uporabljam privzeto stanje:", err);
                     return createInitialState();
                 }
             }
 
-            function saveState() {
+            function saveLocalState() {
                 try {
                     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
                 } catch (err) {
-                    console.warn("Napaka pri shranjevanju v localStorage:", err);
+                    // Ignoriraj napako kvote lokalnega pomnilnika
+                }
+            }
+
+            function loadLoggedBadge() {
+                try {
+                    return localStorage.getItem(SESSION_BADGE_KEY) || "";
+                } catch (err) {
+                    return "";
+                }
+            }
+
+            function saveLoggedBadge(badge) {
+                loggedBadge = badge ? String(badge).trim() : "";
+                try {
+                    if (loggedBadge) {
+                        localStorage.setItem(SESSION_BADGE_KEY, loggedBadge);
+                    } else {
+                        localStorage.removeItem(SESSION_BADGE_KEY);
+                    }
+                } catch (err) {
+                    // Ignoriraj
+                }
+            }
+
+            function getSharedPayload() {
+                return {
+                    officers: state.officers,
+                    announcements: state.announcements,
+                    vehicles: state.vehicles,
+                    uniforms: state.uniforms,
+                    rules: state.rules,
+                    commendations: state.commendations,
+                    ftoAssignments: state.ftoAssignments,
+                    ftoEvaluations: state.ftoEvaluations
+                };
+            }
+
+            function applySharedPayload(payload) {
+                if (!payload || typeof payload !== "object") return;
+                const base = createInitialState();
+                isApplyingRemote = true;
+                state.officers = Array.isArray(payload.officers) ? payload.officers : base.officers;
+                state.announcements = Array.isArray(payload.announcements) ? payload.announcements : base.announcements;
+                state.vehicles = Array.isArray(payload.vehicles) ? payload.vehicles : base.vehicles;
+                state.uniforms = Array.isArray(payload.uniforms) ? payload.uniforms : base.uniforms;
+                state.rules = Array.isArray(payload.rules) ? payload.rules : base.rules;
+                state.commendations = Array.isArray(payload.commendations) ? payload.commendations : base.commendations;
+                state.ftoAssignments = Array.isArray(payload.ftoAssignments) ? payload.ftoAssignments : base.ftoAssignments;
+                state.ftoEvaluations = Array.isArray(payload.ftoEvaluations) ? payload.ftoEvaluations : base.ftoEvaluations;
+
+                if (loggedBadge && !state.officers.some(function (o) { return o.badge === loggedBadge; })) {
+                    saveLoggedBadge("");
+                    if (state.activeSection === "fto") state.activeSection = "domov";
+                }
+                if (state.activeSection === "fto" && !isFto()) {
+                    state.activeSection = "domov";
+                }
+
+                saveLocalState();
+                renderAll();
+                isApplyingRemote = false;
+            }
+
+            function persistState() {
+                saveLocalState();
+                if (!isSupabaseConfigured() || !supabaseClient || isApplyingRemote) {
+                    return;
+                }
+                setSyncStatus("warn", "Sinhronizacija s Supabase...");
+                saveQueue = saveQueue.then(async function () {
+                    const { error } = await supabaseClient
+                        .from(SUPABASE_TABLE)
+                        .upsert({
+                            id: SUPABASE_ROW_ID,
+                            payload: getSharedPayload(),
+                            updated_at: new Date().toISOString()
+                        }, { onConflict: "id" });
+
+                    if (error) {
+                        console.error("Supabase napaka pri shranjevanju:", error);
+                        setSyncStatus("warn", "Napaka pri shranjevanju v Supabase");
+                        showToast("Napaka pri shranjevanju v bazo: " + error.message);
+                    } else {
+                        setSyncStatus("live", "V živo sinhronizirano (Supabase)");
+                    }
+                });
+            }
+
+            async function initSupabaseSync() {
+                if (!isSupabaseConfigured()) {
+                    setSyncStatus("warn", "Vstavi Supabase URL in ANON KEY za sinhronizacijo za vse");
+                    return;
+                }
+                try {
+                    supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+                    setSyncStatus("warn", "Nalagam podatke iz baze...");
+
+                    const { data, error } = await supabaseClient
+                        .from(SUPABASE_TABLE)
+                        .select("payload")
+                        .eq("id", SUPABASE_ROW_ID)
+                        .maybeSingle();
+
+                    if (error) {
+                        console.error("Supabase napaka pri branju:", error);
+                        setSyncStatus("warn", "Preveri tabelo in RLS v Supabase");
+                        return;
+                    }
+
+                    if (data && data.payload && Object.keys(data.payload).length > 0) {
+                        applySharedPayload(data.payload);
+                        setSyncStatus("live", "V živo sinhronizirano (Supabase)");
+                    } else {
+                        setSyncStatus("live", "V živo sinhronizirano (Supabase)");
+                        persistState();
+                    }
+
+                    supabaseClient
+                        .channel("slpd-portal-realtime")
+                        .on(
+                            "postgres_changes",
+                            {
+                                event: "*",
+                                schema: "public",
+                                table: SUPABASE_TABLE,
+                                filter: "id=eq." + SUPABASE_ROW_ID
+                            },
+                            function (change) {
+                                const nextPayload = change && change.new && change.new.payload;
+                                if (nextPayload) {
+                                    applySharedPayload(nextPayload);
+                                    setSyncStatus("live", "V živo sinhronizirano (Supabase)");
+                                }
+                            }
+                        )
+                        .subscribe();
+                } catch (err) {
+                    console.error("Napaka pri zagonu Supabase:", err);
+                    setSyncStatus("warn", "Napaka povezave s Supabase");
                 }
             }
 
             function getCurrentUser() {
-                if (!state || !state.currentUserId) return null;
-                return state.officers.find(function (o) { return o.id === state.currentUserId; }) || null;
+                if (!loggedBadge) return null;
+                return state.officers.find(function (o) { return o.badge === loggedBadge; }) || null;
             }
 
             function isCommand(user) {
@@ -1148,7 +1316,6 @@
                 }
             }
 
-            // Navigacija
             function navigateTo(section) {
                 const target = section || "domov";
                 if (target === "fto" && !isFto()) {
@@ -1157,7 +1324,7 @@
                 } else {
                     state.activeSection = target;
                 }
-                saveState();
+                saveLocalState();
                 renderAll();
                 window.scrollTo({ top: 0, behavior: "smooth" });
             }
@@ -1180,7 +1347,6 @@
                 lucide.createIcons();
             }
 
-            // Modali
             function openModal(id) {
                 const el = document.getElementById(id);
                 if (!el) return;
@@ -1227,7 +1393,6 @@
                 }
             }
 
-            // Avtentikacija in hitri test COMMAND + FTO
             function registerOfficer(data) {
                 const badge = String(data.badge || "").trim();
                 if (!/^\d{3}$/.test(badge)) {
@@ -1257,8 +1422,8 @@
                 };
 
                 state.officers.push(newOfficer);
-                state.currentUserId = newOfficer.id;
-                saveState();
+                saveLoggedBadge(newOfficer.badge);
+                persistState();
                 renderAll();
                 showToast("Registriran policist " + newOfficer.name + " (#" + newOfficer.badge + ")");
                 return true;
@@ -1274,19 +1439,19 @@
                     showToast("Napačna 3-mestna značka ali PIN koda.");
                     return false;
                 }
-                state.currentUserId = found.id;
-                saveState();
+                saveLoggedBadge(found.badge);
+                saveLocalState();
                 renderAll();
                 showToast("Prijavljeni kot " + found.name + " (#" + found.badge + ")");
                 return true;
             }
 
             function logoutOfficer() {
-                state.currentUserId = null;
+                saveLoggedBadge("");
                 if (state.activeSection === "fto") {
                     state.activeSection = "domov";
                 }
-                saveState();
+                saveLocalState();
                 renderAll();
                 showToast("Odjavljeni iz portala.");
             }
@@ -1294,1227 +1459,4 @@
             function toggleDuty() {
                 const user = getCurrentUser();
                 if (!user) {
-                    openAuthModal("login");
-                    return;
-                }
-                user.onDuty = !user.onDuty;
-                saveState();
-                renderAll();
-                showToast(user.onDuty ? "Status: NA DOLŽNOSTI (10-8)" : "Status: IZVEN DOLŽNOSTI (10-7)");
-            }
-
-            function activateQuickCommandFto() {
-                const existing = state.officers.find(function (o) { return o.badge === "001"; });
-                if (existing) {
-                    existing.rank = "Chief of Police";
-                    existing.isFto = true;
-                    existing.onDuty = true;
-                    state.currentUserId = existing.id;
-                } else {
-                    const cmdUser = {
-                        id: "off-cmd-001",
-                        name: "Poveljnik SLPD",
-                        badge: "001",
-                        discord: "chief_slpd",
-                        unit: "PD",
-                        rank: "Chief of Police",
-                        isFto: true,
-                        pin: "0000",
-                        onDuty: true
-                    };
-                    state.officers.push(cmdUser);
-                    state.currentUserId = cmdUser.id;
-                }
-                saveState();
-                renderAll();
-                showToast("Prijavljeni kot Chief of Police (#001) z vlogama COMMAND in FTO.");
-            }
-
-            // Obrazci za dodajanje / urejanje
-            function openItemModal(kind, itemId) {
-                if (!getCurrentUser()) {
-                    showToast("Za to dejanje se najprej prijavi.");
-                    openAuthModal("login");
-                    return;
-                }
-                if (!isCommand()) {
-                    showToast("Samo COMMAND (Chief of Police, Lieutenant, Sergeant, Supervisor) lahko upravlja te vnose.");
-                    return;
-                }
-
-                pendingImageDataUrl = "";
-                editContext = itemId ? { kind: kind, id: itemId } : null;
-
-                const titleEl = document.getElementById("itemModalTitle");
-                const bodyEl = document.getElementById("itemModalBody");
-                if (!titleEl || !bodyEl) return;
-
-                const rankSelectHtml = function (selectedVal) {
-                    return RANKS.map(function (r) {
-                        return '<option value="' + escapeHtml(r) + '"' + (r === selectedVal ? " selected" : "") + ">" + escapeHtml(r) + "</option>";
-                    }).join("");
-                };
-
-                const unitSelectHtml = function (selectedVal) {
-                    return UNITS.map(function (u) {
-                        return '<option value="' + escapeHtml(u) + '"' + (u === selectedVal ? " selected" : "") + ">" + escapeHtml(u) + "</option>";
-                    }).join("");
-                };
-
-                if (kind === "announcement") {
-                    const existing = itemId ? state.announcements.find(function (x) { return x.id === itemId; }) : null;
-                    titleEl.textContent = existing ? "UREDI OBVESTILO" : "NOVO OBVESTILO";
-                    bodyEl.innerHTML =
-                        '<form id="dynamicItemForm" data-kind="announcement" class="space-y-4">' +
-                        '<div><label class="block text-xs font-mono text-gray-400 mb-1">NASLOV</label>' +
-                        '<input type="text" id="inpTitle" required value="' + escapeHtml(existing ? existing.title : "") + '" placeholder="npr. Sestanek PD in obvezna oprema" class="w-full bg-pd-bg border border-pd-border rounded-lg px-3.5 py-2 text-sm text-white focus:border-pd-cyan focus:outline-none"></div>' +
-                        '<div><label class="block text-xs font-mono text-gray-400 mb-1">VSEBINA</label>' +
-                        '<textarea id="inpContent" rows="4" required placeholder="Podrobnosti obvestila..." class="w-full bg-pd-bg border border-pd-border rounded-lg px-3.5 py-2 text-sm text-white focus:border-pd-cyan focus:outline-none">' + escapeHtml(existing ? existing.content : "") + "</textarea></div>" +
-                        '<div class="flex justify-end gap-2 pt-2">' +
-                        '<button type="button" data-action="close-modal" data-modal-id="itemModal" class="px-4 py-2 rounded-lg border border-pd-border text-xs font-mono text-gray-300">PREKLIČI</button>' +
-                        '<button type="submit" class="px-4 py-2 rounded-lg bg-pd-cyan text-black text-xs font-mono font-extrabold uppercase">SHRANI</button>' +
-                        "</div></form>";
-                } else if (kind === "vehicle") {
-                    const existing = itemId ? state.vehicles.find(function (x) { return x.id === itemId; }) : null;
-                    titleEl.textContent = existing ? "UREDI VOZILO" : "DODAJ VOZILO";
-                    bodyEl.innerHTML =
-                        '<form id="dynamicItemForm" data-kind="vehicle" class="space-y-3.5">' +
-                        '<div><label class="block text-xs font-mono text-gray-400 mb-1">NAZIV VOZILA</label>' +
-                        '<input type="text" id="inpTitle" required value="' + escapeHtml(existing ? existing.name : "") + '" placeholder="npr. Bravado Buffalo STX" class="w-full bg-pd-bg border border-pd-border rounded-lg px-3.5 py-2 text-sm text-white focus:border-pd-cyan focus:outline-none"></div>' +
-                        '<div class="grid grid-cols-2 gap-3">' +
-                        '<div><label class="block text-xs font-mono text-gray-400 mb-1">PRIPADA ČINU</label>' +
-                        '<select id="inpRank" class="w-full bg-pd-bg border border-pd-border rounded-lg px-3 py-2 text-sm text-white focus:border-pd-cyan focus:outline-none">' + rankSelectHtml(existing ? existing.rank : "Intern Officer") + "</select></div>" +
-                        '<div><label class="block text-xs font-mono text-gray-400 mb-1">ENOTA</label>' +
-                        '<select id="inpUnit" class="w-full bg-pd-bg border border-pd-border rounded-lg px-3 py-2 text-sm text-white focus:border-pd-cyan focus:outline-none">' + unitSelectHtml(existing ? existing.unit : "PD") + "</select></div>" +
-                        "</div>" +
-                        '<div class="p-3 rounded-lg bg-pd-bg border border-pd-border space-y-2">' +
-                        '<label class="block text-xs font-mono text-pd-cyan">SLIKA VOZILA (Naloži datoteko ali URL)</label>' +
-                        '<input type="file" id="inpFile" accept="image/*" class="block w-full text-xs text-gray-400 file:mr-3 file:py-1.5 file:px-3 file:rounded file:border-0 file:text-xs file:font-mono file:font-bold file:bg-pd-cyan file:text-black">' +
-                        '<input type="text" id="inpUrl" value="' + escapeHtml(existing && existing.image && !existing.image.startsWith("data:") ? existing.image : "") + '" placeholder="Ali povezava do slike (https://...)" class="w-full bg-pd-card border border-pd-border rounded-lg px-3 py-1.5 text-xs text-white focus:border-pd-cyan focus:outline-none">' +
-                        "</div>" +
-                        '<div><label class="block text-xs font-mono text-gray-400 mb-1">OPIS / OPOMBE</label>' +
-                        '<textarea id="inpContent" rows="2" placeholder="Opis vozila..." class="w-full bg-pd-bg border border-pd-border rounded-lg px-3.5 py-2 text-sm text-white focus:border-pd-cyan focus:outline-none">' + escapeHtml(existing ? existing.notes : "") + "</textarea></div>" +
-                        '<div class="flex justify-end gap-2 pt-2">' +
-                        '<button type="button" data-action="close-modal" data-modal-id="itemModal" class="px-4 py-2 rounded-lg border border-pd-border text-xs font-mono text-gray-300">PREKLIČI</button>' +
-                        '<button type="submit" class="px-4 py-2 rounded-lg bg-pd-amber text-black text-xs font-mono font-extrabold uppercase">SHRANI</button>' +
-                        "</div></form>";
-                } else if (kind === "uniform") {
-                    const existing = itemId ? state.uniforms.find(function (x) { return x.id === itemId; }) : null;
-                    titleEl.textContent = existing ? "UREDI OBLEKO" : "DODAJ OBLEKO";
-                    bodyEl.innerHTML =
-                        '<form id="dynamicItemForm" data-kind="uniform" class="space-y-3.5">' +
-                        '<div><label class="block text-xs font-mono text-gray-400 mb-1">NAZIV OBLEKE</label>' +
-                        '<input type="text" id="inpTitle" required value="' + escapeHtml(existing ? existing.name : "") + '" placeholder="npr. Modra delovna uniforma SLPD" class="w-full bg-pd-bg border border-pd-border rounded-lg px-3.5 py-2 text-sm text-white focus:border-pd-cyan focus:outline-none"></div>' +
-                        '<div class="grid grid-cols-2 gap-3">' +
-                        '<div><label class="block text-xs font-mono text-gray-400 mb-1">ČIN</label>' +
-                        '<select id="inpRank" class="w-full bg-pd-bg border border-pd-border rounded-lg px-3 py-2 text-sm text-white focus:border-pd-cyan focus:outline-none">' + rankSelectHtml(existing ? existing.rank : "Officer I") + "</select></div>" +
-                        '<div><label class="block text-xs font-mono text-gray-400 mb-1">ENOTA</label>' +
-                        '<select id="inpUnit" class="w-full bg-pd-bg border border-pd-border rounded-lg px-3 py-2 text-sm text-white focus:border-pd-cyan focus:outline-none">' + unitSelectHtml(existing ? existing.unit : "PD") + "</select></div>" +
-                        "</div>" +
-                        '<div class="p-3 rounded-lg bg-pd-bg border border-pd-border space-y-2">' +
-                        '<label class="block text-xs font-mono text-pd-cyan">SLIKA OBLEKE (Naloži datoteko ali URL)</label>' +
-                        '<input type="file" id="inpFile" accept="image/*" class="block w-full text-xs text-gray-400 file:mr-3 file:py-1.5 file:px-3 file:rounded file:border-0 file:text-xs file:font-mono file:font-bold file:bg-pd-cyan file:text-black">' +
-                        '<input type="text" id="inpUrl" value="' + escapeHtml(existing && existing.image && !existing.image.startsWith("data:") ? existing.image : "") + '" placeholder="Ali povezava do slike (https://...)" class="w-full bg-pd-card border border-pd-border rounded-lg px-3 py-1.5 text-xs text-white focus:border-pd-cyan focus:outline-none">' +
-                        "</div>" +
-                        '<div><label class="block text-xs font-mono text-gray-400 mb-1">OPIS UNIFORME</label>' +
-                        '<textarea id="inpContent" rows="3" required placeholder="Opis oblačila, dodatkov in predpisov..." class="w-full bg-pd-bg border border-pd-border rounded-lg px-3.5 py-2 text-sm text-white focus:border-pd-cyan focus:outline-none">' + escapeHtml(existing ? existing.notes : "") + "</textarea></div>" +
-                        '<div class="flex justify-end gap-2 pt-2">' +
-                        '<button type="button" data-action="close-modal" data-modal-id="itemModal" class="px-4 py-2 rounded-lg border border-pd-border text-xs font-mono text-gray-300">PREKLIČI</button>' +
-                        '<button type="submit" class="px-4 py-2 rounded-lg bg-pd-cyan text-black text-xs font-mono font-extrabold uppercase">SHRANI</button>' +
-                        "</div></form>";
-                } else if (kind === "rule") {
-                    const existing = itemId ? state.rules.find(function (x) { return x.id === itemId; }) : null;
-                    titleEl.textContent = existing ? "UREDI PRAVILO" : "DODAJ PRAVILO";
-                    const cats = [
-                        "Splošna pravila",
-                        "Javni red",
-                        "Hišni red na PP",
-                        "Postopki",
-                        "MDT & Poročila",
-                        "Prisilna sredstva",
-                        "Rop",
-                        "Disciplinska",
-                        "Promet",
-                        "CID",
-                        "SWAT",
-                        "Uniforme"
-                    ];
-                    const catHtml = cats.map(function (c) {
-                        return '<option value="' + escapeHtml(c) + '"' + (existing && existing.category === c ? " selected" : "") + ">" + escapeHtml(c) + "</option>";
-                    }).join("");
-                    bodyEl.innerHTML =
-                        '<form id="dynamicItemForm" data-kind="rule" class="space-y-3.5">' +
-                        '<div class="grid grid-cols-3 gap-3">' +
-                        '<div><label class="block text-xs font-mono text-gray-400 mb-1">ŠIFRA</label>' +
-                        '<input type="text" id="inpCode" required value="' + escapeHtml(existing ? existing.code : "") + '" placeholder="SOP-04" class="w-full bg-pd-bg border border-pd-border rounded-lg px-3 py-2 text-sm text-pd-cyan font-mono"></div>' +
-                        '<div class="col-span-2"><label class="block text-xs font-mono text-gray-400 mb-1">KATEGORIJA</label>' +
-                        '<select id="inpCategory" class="w-full bg-pd-bg border border-pd-border rounded-lg px-3 py-2 text-sm text-white">' + catHtml + "</select></div>" +
-                        "</div>" +
-                        '<div><label class="block text-xs font-mono text-gray-400 mb-1">NASLOV PRAVILA</label>' +
-                        '<input type="text" id="inpTitle" required value="' + escapeHtml(existing ? existing.title : "") + '" placeholder="Naslov pravila" class="w-full bg-pd-bg border border-pd-border rounded-lg px-3.5 py-2 text-sm text-white"></div>' +
-                        '<div><label class="block text-xs font-mono text-gray-400 mb-1">OPIS PRAVILA</label>' +
-                        '<textarea id="inpContent" rows="4" required placeholder="Vsebina pravila..." class="w-full bg-pd-bg border border-pd-border rounded-lg px-3.5 py-2 text-sm text-white">' + escapeHtml(existing ? existing.desc : "") + "</textarea></div>" +
-                        '<div class="flex justify-end gap-2 pt-2">' +
-                        '<button type="button" data-action="close-modal" data-modal-id="itemModal" class="px-4 py-2 rounded-lg border border-pd-border text-xs font-mono text-gray-300">PREKLIČI</button>' +
-                        '<button type="submit" class="px-4 py-2 rounded-lg bg-pd-cyan text-black text-xs font-mono font-extrabold uppercase">SHRANI</button>' +
-                        "</div></form>";
-                } else if (kind === "commendation") {
-                    if (state.officers.length === 0) {
-                        showToast("Najprej registriraj vsaj enega policista.");
-                        return;
-                    }
-                    titleEl.textContent = "NOVA POHVALA / OPOMIN";
-                    const offOpts = state.officers.map(function (o) {
-                        return '<option value="' + escapeHtml(o.id) + '">#' + escapeHtml(o.badge) + " " + escapeHtml(o.name) + " (" + escapeHtml(o.rank) + ")</option>";
-                    }).join("");
-                    bodyEl.innerHTML =
-                        '<form id="dynamicItemForm" data-kind="commendation" class="space-y-3.5">' +
-                        '<div class="grid grid-cols-2 gap-3">' +
-                        '<div><label class="block text-xs font-mono text-gray-400 mb-1">VRSTA</label>' +
-                        '<select id="inpCommType" class="w-full bg-pd-bg border border-pd-border rounded-lg px-3 py-2 text-sm text-white"><option value="POHVALA">POHVALA</option><option value="OPOMIN">OPOMIN</option></select></div>' +
-                        '<div><label class="block text-xs font-mono text-gray-400 mb-1">POLICIST</label>' +
-                        '<select id="inpOfficerId" class="w-full bg-pd-bg border border-pd-border rounded-lg px-3 py-2 text-sm text-white">' + offOpts + "</select></div>" +
-                        "</div>" +
-                        '<div><label class="block text-xs font-mono text-gray-400 mb-1">RAZLOG</label>' +
-                        '<textarea id="inpContent" rows="3" required placeholder="Razlog za pohvalo ali opomin..." class="w-full bg-pd-bg border border-pd-border rounded-lg px-3.5 py-2 text-sm text-white"></textarea></div>' +
-                        '<div class="flex justify-end gap-2 pt-2">' +
-                        '<button type="button" data-action="close-modal" data-modal-id="itemModal" class="px-4 py-2 rounded-lg border border-pd-border text-xs font-mono text-gray-300">PREKLIČI</button>' +
-                        '<button type="submit" class="px-4 py-2 rounded-lg bg-pd-cyan text-black text-xs font-mono font-extrabold uppercase">SHRANI</button>' +
-                        "</div></form>";
-                } else if (kind === "officer") {
-                    const targetOff = state.officers.find(function (x) { return x.id === itemId; });
-                    if (!targetOff) return;
-                    titleEl.textContent = "UREDI POLICISTA #" + targetOff.badge;
-                    bodyEl.innerHTML =
-                        '<form id="dynamicItemForm" data-kind="officer" class="space-y-3.5">' +
-                        '<div class="p-3 rounded-lg bg-pd-bg border border-pd-border text-xs font-mono text-white">' +
-                        escapeHtml(targetOff.name) + " · Discord: " + escapeHtml(targetOff.discord || "-") +
-                        "</div>" +
-                        '<div><label class="block text-xs font-mono text-gray-400 mb-1">ČIN</label>' +
-                        '<select id="inpRank" class="w-full bg-pd-bg border border-pd-border rounded-lg px-3 py-2 text-sm text-white">' + rankSelectHtml(targetOff.rank) + "</select></div>" +
-                        '<div><label class="block text-xs font-mono text-gray-400 mb-1">ENOTA</label>' +
-                        '<select id="inpUnit" class="w-full bg-pd-bg border border-pd-border rounded-lg px-3 py-2 text-sm text-white">' + unitSelectHtml(targetOff.unit) + "</select></div>" +
-                        '<label class="flex items-center gap-2.5 p-2.5 rounded-lg bg-pd-bg border border-pd-cyan/30 cursor-pointer text-xs font-mono text-white">' +
-                        '<input type="checkbox" id="inpIsFto"' + (targetOff.isFto ? " checked" : "") + ' class="w-4 h-4 accent-cyan-400">' +
-                        '<span>Vloga <strong class="text-pd-cyan">FTO</strong> (inštruktor)</span></label>' +
-                        '<div class="flex justify-end gap-2 pt-2">' +
-                        '<button type="button" data-action="close-modal" data-modal-id="itemModal" class="px-4 py-2 rounded-lg border border-pd-border text-xs font-mono text-gray-300">PREKLIČI</button>' +
-                        '<button type="submit" class="px-4 py-2 rounded-lg bg-pd-cyan text-black text-xs font-mono font-extrabold uppercase">SHRANI</button>' +
-                        "</div></form>";
-                }
-
-                openModal("itemModal");
-            }
-
-            function handleDynamicFormSubmit(form) {
-                if (!isCommand()) {
-                    showToast("Samo COMMAND lahko spreminja te podatke.");
-                    return;
-                }
-                const kind = form.getAttribute("data-kind");
-                const user = getCurrentUser();
-                const authorLabel = user ? (user.name + " (#" + user.badge + ")") : "COMMAND";
-                const todayStr = new Date().toLocaleDateString("sl-SI");
-
-                if (kind === "announcement") {
-                    const title = document.getElementById("inpTitle").value.trim();
-                    const content = document.getElementById("inpContent").value.trim();
-                    if (!title || !content) return;
-                    if (editContext) {
-                        const item = state.announcements.find(function (x) { return x.id === editContext.id; });
-                        if (item) {
-                            item.title = title;
-                            item.content = content;
-                        }
-                    } else {
-                        state.announcements.unshift({
-                            id: "ann-" + Date.now(),
-                            title: title,
-                            content: content,
-                            author: authorLabel,
-                            date: todayStr
-                        });
-                    }
-                    showToast("Obvestilo shranjeno.");
-                } else if (kind === "vehicle") {
-                    const name = document.getElementById("inpTitle").value.trim();
-                    const rank = document.getElementById("inpRank").value;
-                    const unit = document.getElementById("inpUnit").value;
-                    const notes = document.getElementById("inpContent").value.trim();
-                    const urlVal = document.getElementById("inpUrl").value.trim();
-                    const fallbackImg = "https://placehold.co/800x450/0d1520/00d2ff?text=" + encodeURIComponent(name || "VOZILO");
-                    const finalImg = pendingImageDataUrl || urlVal || fallbackImg;
-
-                    if (editContext) {
-                        const item = state.vehicles.find(function (x) { return x.id === editContext.id; });
-                        if (item) {
-                            item.name = name;
-                            item.rank = rank;
-                            item.unit = unit;
-                            item.notes = notes;
-                            if (pendingImageDataUrl || urlVal) {
-                                item.image = finalImg;
-                            }
-                        }
-                    } else {
-                        state.vehicles.unshift({
-                            id: "veh-" + Date.now(),
-                            name: name,
-                            rank: rank,
-                            unit: unit,
-                            notes: notes,
-                            image: finalImg
-                        });
-                    }
-                    showToast("Vozilo shranjeno v vozni park.");
-                } else if (kind === "uniform") {
-                    const name = document.getElementById("inpTitle").value.trim();
-                    const rank = document.getElementById("inpRank").value;
-                    const unit = document.getElementById("inpUnit").value;
-                    const notes = document.getElementById("inpContent").value.trim();
-                    const urlVal = document.getElementById("inpUrl").value.trim();
-                    const fallbackImg = "https://placehold.co/800x500/0d1520/00d2ff?text=" + encodeURIComponent(rank || "UNIFORMA");
-                    const finalImg = pendingImageDataUrl || urlVal || fallbackImg;
-
-                    if (editContext) {
-                        const item = state.uniforms.find(function (x) { return x.id === editContext.id; });
-                        if (item) {
-                            item.name = name;
-                            item.rank = rank;
-                            item.unit = unit;
-                            item.notes = notes;
-                            if (pendingImageDataUrl || urlVal) {
-                                item.image = finalImg;
-                            }
-                        }
-                    } else {
-                        state.uniforms.unshift({
-                            id: "uni-" + Date.now(),
-                            name: name,
-                            rank: rank,
-                            unit: unit,
-                            notes: notes,
-                            image: finalImg
-                        });
-                    }
-                    showToast("Obleka shranjena.");
-                } else if (kind === "rule") {
-                    const code = document.getElementById("inpCode").value.trim();
-                    const category = document.getElementById("inpCategory").value;
-                    const title = document.getElementById("inpTitle").value.trim();
-                    const desc = document.getElementById("inpContent").value.trim();
-                    if (editContext) {
-                        const item = state.rules.find(function (x) { return x.id === editContext.id; });
-                        if (item) {
-                            item.code = code;
-                            item.category = category;
-                            item.title = title;
-                            item.desc = desc;
-                        }
-                    } else {
-                        state.rules.push({
-                            id: "rule-" + Date.now(),
-                            code: code,
-                            category: category,
-                            title: title,
-                            desc: desc
-                        });
-                    }
-                    showToast("Pravilo shranjeno v priročnik.");
-                } else if (kind === "commendation") {
-                    const type = document.getElementById("inpCommType").value;
-                    const offId = document.getElementById("inpOfficerId").value;
-                    const reason = document.getElementById("inpContent").value.trim();
-                    const targetOff = state.officers.find(function (o) { return o.id === offId; });
-                    const targetLabel = targetOff
-                        ? (targetOff.name + " (#" + targetOff.badge + ") — " + targetOff.rank)
-                        : "Policist";
-                    state.commendations.unshift({
-                        id: "comm-" + Date.now(),
-                        type: type,
-                        target: targetLabel,
-                        reason: reason,
-                        author: authorLabel,
-                        date: todayStr
-                    });
-                    showToast("Zapis v pohvale in opomine shranjen.");
-                } else if (kind === "officer") {
-                    if (!editContext) return;
-                    const targetOff = state.officers.find(function (o) { return o.id === editContext.id; });
-                    if (targetOff) {
-                        targetOff.rank = document.getElementById("inpRank").value;
-                        targetOff.unit = document.getElementById("inpUnit").value;
-                        targetOff.isFto = Boolean(document.getElementById("inpIsFto").checked);
-                        showToast("Posodobljeni podatki za #" + targetOff.badge);
-                    }
-                }
-
-                saveState();
-                closeModal("itemModal");
-                renderAll();
-            }
-
-            function deleteEntry(collectionKey, id) {
-                if (!isCommand()) {
-                    showToast("Samo COMMAND lahko briše vnose.");
-                    return;
-                }
-                if (!Array.isArray(state[collectionKey])) return;
-                state[collectionKey] = state[collectionKey].filter(function (x) { return x.id !== id; });
-                if (collectionKey === "officers" && state.currentUserId === id) {
-                    state.currentUserId = null;
-                }
-                saveState();
-                renderAll();
-                showToast("Vnos izbrisan.");
-            }
-
-            function openImageLightbox(collectionKey, id) {
-                const list = state[collectionKey] || [];
-                const item = list.find(function (x) { return x.id === id; });
-                if (!item) return;
-
-                const tagEl = document.getElementById("lightBoxTag");
-                const titleEl = document.getElementById("lightBoxTitle");
-                const imgEl = document.getElementById("lightBoxImage");
-                const descEl = document.getElementById("lightBoxDesc");
-
-                if (tagEl) tagEl.textContent = "ČIN: " + (item.rank || "") + " · ENOTA: " + (item.unit || "");
-                if (titleEl) titleEl.textContent = item.name || "Predogled";
-                if (descEl) descEl.textContent = item.notes || "";
-                if (imgEl) {
-                    const fallback = "https://placehold.co/800x500/0d1520/00d2ff?text=" + encodeURIComponent(item.rank || "SLPD");
-                    imgEl.src = item.image || fallback;
-                    imgEl.onerror = function () { imgEl.src = fallback; };
-                }
-                openModal("lightBoxModal");
-            }
-
-            // FTO logika
-            function computeFtoAverage() {
-                if (!ftoCriteriaWorking.length) return "0.00";
-                const sum = ftoCriteriaWorking.reduce(function (acc, c) {
-                    return acc + Number(c.score || 0);
-                }, 0);
-                return (sum / ftoCriteriaWorking.length).toFixed(2);
-            }
-
-            function renderFtoCriteria() {
-                const container = document.getElementById("ftoCriteriaContainer");
-                const avgDisplay = document.getElementById("ftoAverageDisplay");
-                if (avgDisplay) avgDisplay.textContent = computeFtoAverage() + " / 5";
-                if (!container) return;
-
-                container.innerHTML = ftoCriteriaWorking.map(function (crit, idx) {
-                    const buttons = [1, 2, 3, 4, 5].map(function (n) {
-                        const active = Number(crit.score) === n;
-                        return '<button type="button" data-action="set-fto-score" data-crit-idx="' + idx + '" data-score="' + n + '" class="w-9 h-9 rounded-lg font-mono font-extrabold text-xs border transition ' +
-                            (active ? "bg-pd-cyan text-black border-pd-cyan" : "bg-pd-card text-gray-300 border-pd-border hover:border-pd-cyan") + '">' +
-                            n + "</button>";
-                    }).join("");
-
-                    return '<div class="p-3 rounded-xl bg-pd-bg border border-pd-border flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">' +
-                        '<div class="flex items-center gap-2">' +
-                        '<span class="text-sm font-semibold text-white">' + escapeHtml(crit.label) + "</span>" +
-                        (ftoCriteriaWorking.length > 1
-                            ? '<button type="button" data-action="remove-fto-criterion" data-crit-idx="' + idx + '" title="Odstrani kriterij" class="text-gray-500 hover:text-red-400 p-0.5"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>'
-                            : "") +
-                        '</div><div class="flex items-center gap-1.5">' + buttons + "</div></div>";
-                }).join("");
-                lucide.createIcons();
-            }
-
-            function renderFtoSection() {
-                const denied = document.getElementById("ftoAccessDenied");
-                const workspace = document.getElementById("ftoWorkspace");
-                if (!denied || !workspace) return;
-
-                if (!isFto()) {
-                    denied.classList.remove("hidden");
-                    workspace.classList.add("hidden");
-                    lucide.createIcons();
-                    return;
-                }
-
-                denied.classList.add("hidden");
-                workspace.classList.remove("hidden");
-
-                const assignBox = document.getElementById("ftoAssignBox");
-                if (assignBox) assignBox.classList.toggle("hidden", !isCommand());
-
-                const traineeSel = document.getElementById("ftoTraineeSelect");
-                const instructorSel = document.getElementById("ftoInstructorSelect");
-                const candidateSel = document.getElementById("ftoEvalCandidateSelect");
-
-                const sortedOff = state.officers.slice().sort(function (a, b) {
-                    return String(a.badge).localeCompare(String(b.badge));
-                });
-                const ftoOff = sortedOff.filter(function (o) { return o.isFto === true; });
-
-                if (traineeSel) {
-                    traineeSel.innerHTML = sortedOff.length
-                        ? sortedOff.map(function (o) {
-                            return '<option value="' + escapeHtml(o.id) + '">#' + escapeHtml(o.badge) + " " + escapeHtml(o.name) + " (" + escapeHtml(o.rank) + ")</option>";
-                        }).join("")
-                        : '<option value="">Ni registriranih policistov</option>';
-                }
-
-                if (instructorSel) {
-                    instructorSel.innerHTML = ftoOff.length
-                        ? ftoOff.map(function (o) {
-                            return '<option value="' + escapeHtml(o.id) + '">#' + escapeHtml(o.badge) + " " + escapeHtml(o.name) + " (FTO)</option>";
-                        }).join("")
-                        : '<option value="">Ni policistov z vlogo FTO</option>';
-                }
-
-                const assignedLabels = state.ftoAssignments.map(function (a) {
-                    return a.traineeName + " (#" + a.traineeBadge + ") — " + a.traineeRank;
-                });
-                const allLabels = sortedOff.map(function (o) {
-                    return o.name + " (#" + o.badge + ") — " + o.rank;
-                });
-                const uniqueCandidates = Array.from(new Set(assignedLabels.concat(allLabels)));
-
-                if (candidateSel) {
-                    const prev = candidateSel.value;
-                    candidateSel.innerHTML = uniqueCandidates.length
-                        ? uniqueCandidates.map(function (lbl) {
-                            return '<option value="' + escapeHtml(lbl) + '">' + escapeHtml(lbl) + "</option>";
-                        }).join("")
-                        : '<option value="">Ni kandidatov</option>';
-                    if (prev && uniqueCandidates.indexOf(prev) !== -1) {
-                        candidateSel.value = prev;
-                    }
-                }
-
-                renderFtoCriteria();
-
-                const assignCont = document.getElementById("ftoAssignmentsContainer");
-                if (assignCont) {
-                    if (!state.ftoAssignments.length) {
-                        assignCont.innerHTML = '<div class="col-span-full p-6 text-center bg-pd-card border border-pd-border rounded-xl text-sm text-gray-400">Trenutno ni dodeljenih kandidatov na usposabljanju.</div>';
-                    } else {
-                        assignCont.innerHTML = state.ftoAssignments.map(function (a) {
-                            const candLabel = a.traineeName + " (#" + a.traineeBadge + ") — " + a.traineeRank;
-                            return '<div class="bg-pd-card border border-pd-border rounded-xl p-4 flex flex-col justify-between gap-3">' +
-                                '<div><div class="flex items-center justify-between mb-1.5">' +
-                                '<span class="px-2 py-0.5 rounded bg-pd-cyan/15 text-pd-cyan font-mono text-[11px] font-bold">#' + escapeHtml(a.traineeBadge) + "</span>" +
-                                (isCommand() ? '<button type="button" data-action="delete" data-col="ftoAssignments" data-id="' + escapeHtml(a.id) + '" class="text-red-400 hover:text-red-300"><i data-lucide="trash-2" class="w-4 h-4"></i></button>' : "") +
-                                '</div><h4 class="text-sm font-bold text-white">' + escapeHtml(a.traineeName) + "</h4>" +
-                                '<p class="text-xs font-mono text-pd-amber">' + escapeHtml(a.traineeRank) + "</p>" +
-                                '<p class="text-xs text-gray-300 mt-2">Faza: <strong class="text-white">' + escapeHtml(a.phase) + "</strong></p>" +
-                                '<p class="text-[11px] font-mono text-gray-400 mt-1">FTO: ' + escapeHtml(a.instructorName) + " (#" + escapeHtml(a.instructorBadge) + ")</p></div>" +
-                                '<button type="button" data-action="select-fto-candidate" data-candidate="' + escapeHtml(candLabel) + '" class="w-full py-2 rounded-lg bg-pd-bg hover:bg-pd-cyan text-pd-cyan hover:text-black border border-pd-cyan/40 font-mono font-bold text-xs uppercase transition">OCENI KANDIDATA</button></div>';
-                        }).join("");
-                    }
-                }
-
-                const evalCont = document.getElementById("ftoEvaluationsContainer");
-                if (evalCont) {
-                    if (!state.ftoEvaluations.length) {
-                        evalCont.innerHTML = '<div class="p-6 text-center bg-pd-card border border-pd-border rounded-xl text-sm text-gray-400">Še ni shranjenih FTO ocen.</div>';
-                    } else {
-                        evalCont.innerHTML = state.ftoEvaluations.map(function (ev) {
-                            const itemsHtml = (ev.criteria || []).map(function (c) {
-                                return '<div class="px-3 py-1.5 rounded-lg bg-pd-bg border border-pd-border flex items-center justify-between text-xs font-mono">' +
-                                    '<span class="text-gray-300">' + escapeHtml(c.label) + "</span>" +
-                                    '<span class="font-extrabold text-pd-cyan">' + escapeHtml(c.score) + "/5</span></div>";
-                            }).join("");
-                            return '<div class="bg-pd-card border border-pd-border rounded-xl p-5 space-y-3">' +
-                                '<div class="flex flex-wrap items-center justify-between gap-2 border-b border-pd-border/70 pb-3">' +
-                                '<div><span class="px-2.5 py-0.5 rounded bg-pd-cyan text-black font-mono font-extrabold text-xs">POVPREČJE: ' + Number(ev.average || 0).toFixed(2) + " / 5</span>" +
-                                '<span class="ml-2 text-xs font-mono text-pd-amber font-bold">' + escapeHtml(ev.topic || "") + "</span>" +
-                                '<h4 class="text-base font-bold text-white mt-1">' + escapeHtml(ev.candidate) + "</h4></div>" +
-                                '<div class="flex items-center gap-3 text-xs font-mono text-gray-400">' +
-                                '<span>FTO: ' + escapeHtml(ev.instructor) + " · " + escapeHtml(ev.date || "") + "</span>" +
-                                (isCommand() ? '<button type="button" data-action="delete" data-col="ftoEvaluations" data-id="' + escapeHtml(ev.id) + '" class="text-red-400 hover:text-red-300"><i data-lucide="trash-2" class="w-4 h-4"></i></button>' : "") +
-                                '</div></div><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">' + itemsHtml + "</div>" +
-                                (ev.comment ? '<p class="text-sm text-gray-300 bg-pd-bg/70 border border-pd-border/60 rounded-lg p-3 whitespace-pre-line">' + escapeHtml(ev.comment) + "</p>" : "") +
-                                "</div>";
-                        }).join("");
-                    }
-                }
-                lucide.createIcons();
-            }
-
-            // Glavni izris vseh sekcij in števcev
-            function renderAll() {
-                const user = getCurrentUser();
-                const cmd = isCommand(user);
-                const fto = isFto(user);
-
-                // Sekcije
-                const sections = ["domov", "obvestila", "vozila", "obleke", "pravila", "zaposleni", "pohvale", "fto"];
-                sections.forEach(function (sec) {
-                    const secEl = document.getElementById("sec-" + sec);
-                    if (secEl) secEl.classList.toggle("hidden", state.activeSection !== sec);
-                });
-
-                document.querySelectorAll(".dnav-link").forEach(function (btn) {
-                    const navKey = btn.getAttribute("data-nav");
-                    const active = navKey === state.activeSection;
-                    btn.classList.toggle("nav-active", active);
-                    btn.classList.toggle("text-pd-muted", !active);
-                });
-
-                const dnavFto = document.getElementById("dnav-fto");
-                const mnavFto = document.getElementById("mnav-fto");
-                if (dnavFto) {
-                    dnavFto.classList.toggle("hidden", !fto);
-                    dnavFto.classList.toggle("flex", fto);
-                }
-                if (mnavFto) {
-                    mnavFto.classList.toggle("hidden", !fto);
-                    mnavFto.classList.toggle("flex", fto);
-                }
-
-                // COMMAND gumbi
-                ["btnAddAnnouncement", "btnAddVehicle", "btnAddUniform", "btnAddRule", "btnAddCommendation"].forEach(function (id) {
-                    const el = document.getElementById(id);
-                    if (el) el.classList.toggle("hidden", !cmd);
-                });
-
-                // Glava in Hero prijavni status
-                const hdrOut = document.getElementById("headerLoggedOut");
-                const hdrIn = document.getElementById("headerLoggedIn");
-                const heroGuest = document.getElementById("heroGuestActions");
-                const heroSession = document.getElementById("heroSessionBox");
-                const mobAuthArea = document.getElementById("mobileAuthArea");
-
-                if (user) {
-                    if (hdrOut) { hdrOut.classList.add("hidden"); hdrOut.classList.remove("sm:flex"); }
-                    if (hdrIn) { hdrIn.classList.remove("hidden"); hdrIn.classList.add("flex"); }
-                    if (heroGuest) heroGuest.classList.add("hidden");
-                    if (heroSession) heroSession.classList.remove("hidden");
-
-                    const hdrBadge = document.getElementById("hdrBadge");
-                    const hdrName = document.getElementById("hdrName");
-                    const hdrRolePill = document.getElementById("hdrRolePill");
-                    const hdrDutyCode = document.getElementById("hdrDutyCode");
-                    const hdrDutyDot = document.getElementById("hdrDutyDot");
-
-                    if (hdrBadge) hdrBadge.textContent = "#" + user.badge;
-                    if (hdrName) hdrName.textContent = user.name;
-                    if (hdrRolePill) {
-                        hdrRolePill.textContent = cmd ? "COMMAND" : (fto ? "FTO" : "OPERATIVEC");
-                        hdrRolePill.className = "px-1.5 py-0.5 rounded text-[10px] font-bold uppercase " +
-                            (cmd ? "bg-pd-amber/20 text-pd-amber border border-pd-amber/40" : "bg-pd-cyan/15 text-pd-cyan border border-pd-cyan/30");
-                    }
-                    if (hdrDutyCode) {
-                        hdrDutyCode.textContent = user.onDuty ? "10-8" : "10-7";
-                        hdrDutyCode.className = "px-1.5 py-0.5 rounded text-[10px] font-bold " +
-                            (user.onDuty ? "bg-emerald-500/20 text-emerald-400" : "bg-gray-800 text-gray-400");
-                    }
-                    if (hdrDutyDot) {
-                        hdrDutyDot.className = "w-2 h-2 rounded-full " + (user.onDuty ? "bg-emerald-500 animate-pulse" : "bg-gray-500");
-                    }
-
-                    const heroRoleBadge = document.getElementById("heroRoleBadge");
-                    const heroFtoBadge = document.getElementById("heroFtoBadge");
-                    const heroUserTitle = document.getElementById("heroUserTitle");
-                    const heroUserMeta = document.getElementById("heroUserMeta");
-
-                    if (heroRoleBadge) {
-                        heroRoleBadge.textContent = cmd ? "COMMAND DOSTOP" : "OPERATIVEC";
-                        heroRoleBadge.className = "px-2 py-0.5 rounded text-[10px] font-mono font-extrabold uppercase " +
-                            (cmd ? "bg-pd-amber/20 text-pd-amber border border-pd-amber/40" : "bg-pd-cyan/15 text-pd-cyan border border-pd-cyan/30");
-                    }
-                    if (heroFtoBadge) heroFtoBadge.classList.toggle("hidden", !fto);
-                    if (heroUserTitle) heroUserTitle.textContent = user.name + " (#" + user.badge + ")";
-                    if (heroUserMeta) {
-                        heroUserMeta.textContent = "Čin: " + user.rank + " · Enota: " + user.unit +
-                            " · Status: " + (user.onDuty ? "Na dolžnosti (10-8)" : "Izven dolžnosti (10-7)");
-                    }
-
-                    if (mobAuthArea) {
-                        mobAuthArea.innerHTML =
-                            '<div class="p-2.5 rounded-lg bg-pd-card border border-pd-border flex items-center justify-between text-xs font-mono">' +
-                            '<span class="text-white font-bold">#' + escapeHtml(user.badge) + " " + escapeHtml(user.name) + "</span>" +
-                            '<button type="button" data-action="toggle-duty" class="px-2 py-1 rounded ' +
-                            (user.onDuty ? "bg-emerald-500/20 text-emerald-400" : "bg-gray-800 text-gray-400") +
-                            ' font-bold">' + (user.onDuty ? "10-8" : "10-7") + "</button></div>" +
-                            '<button type="button" data-action="logout" class="w-full py-2 rounded-lg border border-red-500/40 text-red-400 font-mono text-xs font-bold uppercase">ODJAVA</button>';
-                    }
-                } else {
-                    if (hdrOut) { hdrOut.classList.remove("hidden"); hdrOut.classList.add("sm:flex"); }
-                    if (hdrIn) { hdrIn.classList.add("hidden"); hdrIn.classList.remove("flex"); }
-                    if (heroGuest) heroGuest.classList.remove("hidden");
-                    if (heroSession) heroSession.classList.add("hidden");
-
-                    if (mobAuthArea) {
-                        mobAuthArea.innerHTML =
-                            '<div class="grid grid-cols-2 gap-2">' +
-                            '<button type="button" data-action="open-auth" data-tab="register" class="py-2.5 px-3 rounded-lg bg-pd-card border border-pd-border text-xs font-mono font-bold text-white uppercase">REGISTRACIJA</button>' +
-                            '<button type="button" data-action="open-auth" data-tab="login" class="py-2.5 px-3 rounded-lg bg-pd-cyan text-black text-xs font-mono font-extrabold uppercase">PRIJAVA</button>' +
-                            "</div>";
-                    }
-                }
-
-                // Števci in rdeče pike
-                const offCount = state.officers.length;
-                const dutyCount = state.officers.filter(function (o) { return o.onDuty; }).length;
-                const annCount = state.announcements.length;
-                const vehCount = state.vehicles.length;
-                const uniCount = state.uniforms.length;
-                const ruleCount = state.rules.length;
-                const commCount = state.commendations.length;
-                const ftoCount = state.ftoAssignments.length + state.ftoEvaluations.length;
-
-                const setTxt = function (id, val) {
-                    const el = document.getElementById(id);
-                    if (el) el.textContent = String(val);
-                };
-                setTxt("stat-officers", offCount);
-                setTxt("stat-onduty", dutyCount);
-                setTxt("stat-announcements", annCount);
-                setTxt("stat-commendations", commCount);
-                setTxt("nav-count-zaposleni", offCount);
-                setTxt("mnav-count-zaposleni", offCount);
-
-                const setDot = function (id, show) {
-                    const el = document.getElementById(id);
-                    if (el) el.classList.toggle("hidden", !show);
-                };
-                setDot("dot-obvestila", annCount > 0);
-                setDot("mdot-obvestila", annCount > 0);
-                setDot("dot-vozila", vehCount > 0);
-                setDot("mdot-vozila", vehCount > 0);
-                setDot("dot-obleke", uniCount > 0);
-                setDot("mdot-obleke", uniCount > 0);
-                setDot("dot-pravila", ruleCount > 0);
-                setDot("mdot-pravila", ruleCount > 0);
-                setDot("dot-pohvale", commCount > 0);
-                setDot("mdot-pohvale", commCount > 0);
-                setDot("dot-fto", ftoCount > 0);
-                setDot("mdot-fto", ftoCount > 0);
-
-                // Obvestila
-                const annCont = document.getElementById("announcementsContainer");
-                const homeAnn = document.getElementById("homeAnnouncementsBox");
-                if (annCont) {
-                    if (!state.announcements.length) {
-                        annCont.innerHTML = '<div class="p-8 text-center bg-pd-card border border-pd-border rounded-xl text-sm text-gray-400">Trenutno ni objavljenih obvestil.</div>';
-                    } else {
-                        annCont.innerHTML = state.announcements.map(function (a) {
-                            return '<div class="bg-pd-card border border-pd-border rounded-xl p-5">' +
-                                '<div class="flex flex-wrap items-center justify-between gap-2 mb-2">' +
-                                '<span class="text-xs font-mono text-gray-400">Objavil: ' + escapeHtml(a.author) + " · " + escapeHtml(a.date || "") + "</span>" +
-                                '<div class="flex items-center gap-3 text-xs font-mono">' +
-                                '<button type="button" data-action="copy-single-ann" data-id="' + escapeHtml(a.id) + '" class="text-pd-cyan hover:underline flex items-center gap-1"><i data-lucide="copy" class="w-3.5 h-3.5"></i> Discord</button>' +
-                                (cmd
-                                    ? '<button type="button" data-action="open-item-modal" data-kind="announcement" data-id="' + escapeHtml(a.id) + '" class="text-pd-amber hover:underline">Uredi</button>' +
-                                      '<button type="button" data-action="delete" data-col="announcements" data-id="' + escapeHtml(a.id) + '" class="text-red-400 hover:underline">Izbriši</button>'
-                                    : "") +
-                                '</div></div><h3 class="text-lg font-bold text-white mb-1.5">' + escapeHtml(a.title) + "</h3>" +
-                                '<p class="text-sm text-gray-300 whitespace-pre-line">' + escapeHtml(a.content) + "</p></div>";
-                        }).join("");
-                    }
-                }
-                if (homeAnn) {
-                    if (!state.announcements.length) {
-                        homeAnn.innerHTML = '<div class="p-6 text-center bg-pd-card border border-pd-border rounded-xl text-sm text-gray-400">Ni novih obvestil.</div>';
-                    } else {
-                        homeAnn.innerHTML = state.announcements.slice(0, 2).map(function (a) {
-                            return '<div class="bg-pd-card border border-pd-border rounded-xl p-4">' +
-                                '<div class="flex items-center justify-between text-xs font-mono text-gray-400 mb-1">' +
-                                '<span class="text-pd-cyan font-bold">' + escapeHtml(a.date || "") + "</span>" +
-                                "<span>" + escapeHtml(a.author || "") + "</span></div>" +
-                                '<h4 class="text-base font-bold text-white">' + escapeHtml(a.title) + "</h4>" +
-                                '<p class="text-sm text-gray-300 mt-1">' + escapeHtml(a.content) + "</p></div>";
-                        }).join("");
-                    }
-                }
-
-                // Vozni park
-                const vehCont = document.getElementById("vehiclesContainer");
-                if (vehCont) {
-                    const vSearch = ((document.getElementById("vehicleSearch") && document.getElementById("vehicleSearch").value) || "").toLowerCase().trim();
-                    const vRank = (document.getElementById("vehicleRankFilter") && document.getElementById("vehicleRankFilter").value) || "ALL";
-                    const vUnit = (document.getElementById("vehicleUnitFilter") && document.getElementById("vehicleUnitFilter").value) || "ALL";
-
-                    const filteredVeh = state.vehicles.filter(function (v) {
-                        const mSearch = !vSearch || (v.name && v.name.toLowerCase().indexOf(vSearch) !== -1) || (v.notes && v.notes.toLowerCase().indexOf(vSearch) !== -1);
-                        const mRank = vRank === "ALL" || v.rank === vRank;
-                        const mUnit = vUnit === "ALL" || v.unit === vUnit;
-                        return mSearch && mRank && mUnit;
-                    });
-
-                    if (!filteredVeh.length) {
-                        vehCont.innerHTML = '<div class="col-span-full p-8 text-center bg-pd-card border border-pd-border rounded-xl text-sm text-gray-400">Ni najdenih vozil.</div>';
-                    } else {
-                        vehCont.innerHTML = filteredVeh.map(function (v) {
-                            const fb = "https://placehold.co/800x450/0d1520/00d2ff?text=" + encodeURIComponent(v.name || "VOZILO");
-                            return '<div class="bg-pd-card border border-pd-border hover:border-pd-cyan/60 rounded-xl overflow-hidden flex flex-col justify-between transition">' +
-                                '<div><div class="relative h-48 bg-black border-b border-pd-border overflow-hidden">' +
-                                '<img src="' + escapeHtml(v.image || fb) + '" alt="' + escapeHtml(v.name) + '" class="w-full h-full object-cover">' +
-                                '<span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-black/80 border border-white/10 text-[11px] font-mono font-bold text-pd-cyan">' + escapeHtml(v.unit) + "</span>" +
-                                '<span class="absolute bottom-3 left-3 px-2.5 py-1 rounded bg-pd-amber text-black font-mono font-extrabold text-xs">ČIN: ' + escapeHtml(v.rank) + "</span>" +
-                                '</div><div class="p-4"><h3 class="text-base font-bold text-white">' + escapeHtml(v.name) + "</h3>" +
-                                '<p class="text-xs text-gray-300 mt-1">' + escapeHtml(v.notes || "") + "</p></div></div>" +
-                                '<div class="px-4 py-2.5 bg-[#080e16] border-t border-pd-border flex items-center justify-between text-xs font-mono">' +
-                                '<span class="text-pd-amber font-bold">' + escapeHtml(v.rank) + "</span>" +
-                                (cmd
-                                    ? '<div class="flex items-center gap-2">' +
-                                      '<button type="button" data-action="open-item-modal" data-kind="vehicle" data-id="' + escapeHtml(v.id) + '" class="text-pd-cyan hover:underline">Uredi</button>' +
-                                      '<button type="button" data-action="delete" data-col="vehicles" data-id="' + escapeHtml(v.id) + '" class="text-red-400 hover:underline">Izbriši</button></div>'
-                                    : "") +
-                                "</div></div>";
-                        }).join("");
-                        vehCont.querySelectorAll("img").forEach(function (img, idx) {
-                            const item = filteredVeh[idx];
-                            const fb = "https://placehold.co/800x450/0d1520/00d2ff?text=" + encodeURIComponent((item && item.name) || "VOZILO");
-                            img.onerror = function () { img.src = fb; };
-                        });
-                    }
-                }
-
-                // Obleke
-                const uniCont = document.getElementById("uniformsContainer");
-                if (uniCont) {
-                    const uSearch = ((document.getElementById("uniformSearch") && document.getElementById("uniformSearch").value) || "").toLowerCase().trim();
-                    const uRank = (document.getElementById("uniformRankFilter") && document.getElementById("uniformRankFilter").value) || "ALL";
-                    const uUnit = (document.getElementById("uniformUnitFilter") && document.getElementById("uniformUnitFilter").value) || "ALL";
-
-                    const filteredUni = state.uniforms.filter(function (u) {
-                        const mSearch = !uSearch || (u.name && u.name.toLowerCase().indexOf(uSearch) !== -1) || (u.notes && u.notes.toLowerCase().indexOf(uSearch) !== -1);
-                        const mRank = uRank === "ALL" || u.rank === uRank;
-                        const mUnit = uUnit === "ALL" || u.unit === uUnit;
-                        return mSearch && mRank && mUnit;
-                    });
-
-                    if (!filteredUni.length) {
-                        uniCont.innerHTML = '<div class="col-span-full p-8 text-center bg-pd-card border border-pd-border rounded-xl text-sm text-gray-400">Ni najdenih oblek.</div>';
-                    } else {
-                        uniCont.innerHTML = filteredUni.map(function (u) {
-                            const fb = "https://placehold.co/800x500/0d1520/00d2ff?text=" + encodeURIComponent(u.rank || "UNIFORMA");
-                            return '<div class="bg-pd-card border border-pd-border hover:border-pd-cyan/60 rounded-xl overflow-hidden flex flex-col justify-between transition">' +
-                                '<div><div data-action="open-lightbox" data-col="uniforms" data-id="' + escapeHtml(u.id) + '" class="relative h-52 bg-black border-b border-pd-border overflow-hidden cursor-pointer">' +
-                                '<img src="' + escapeHtml(u.image || fb) + '" alt="' + escapeHtml(u.name) + '" class="w-full h-full object-cover">' +
-                                '<span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-black/80 border border-white/10 text-[11px] font-mono font-bold text-pd-cyan">' + escapeHtml(u.unit) + "</span>" +
-                                '<span class="absolute bottom-3 left-3 px-2.5 py-1 rounded bg-pd-cyan text-black font-mono font-extrabold text-xs">ČIN: ' + escapeHtml(u.rank) + "</span>" +
-                                '</div><div class="p-4"><h3 class="text-base font-bold text-white">' + escapeHtml(u.name) + "</h3>" +
-                                '<p class="text-xs text-gray-300 mt-1 whitespace-pre-line">' + escapeHtml(u.notes || "") + "</p></div></div>" +
-                                '<div class="px-4 py-2.5 bg-[#080e16] border-t border-pd-border flex items-center justify-between text-xs font-mono">' +
-                                '<button type="button" data-action="open-lightbox" data-col="uniforms" data-id="' + escapeHtml(u.id) + '" class="text-pd-cyan hover:underline flex items-center gap-1"><i data-lucide="maximize-2" class="w-3.5 h-3.5"></i> Povečaj sliko</button>' +
-                                (cmd
-                                    ? '<div class="flex items-center gap-2">' +
-                                      '<button type="button" data-action="open-item-modal" data-kind="uniform" data-id="' + escapeHtml(u.id) + '" class="text-pd-amber hover:underline">Uredi</button>' +
-                                      '<button type="button" data-action="delete" data-col="uniforms" data-id="' + escapeHtml(u.id) + '" class="text-red-400 hover:underline">Izbriši</button></div>'
-                                    : "") +
-                                "</div></div>";
-                        }).join("");
-                        uniCont.querySelectorAll("img").forEach(function (img, idx) {
-                            const item = filteredUni[idx];
-                            const fb = "https://placehold.co/800x500/0d1520/00d2ff?text=" + encodeURIComponent((item && item.rank) || "UNIFORMA");
-                            img.onerror = function () { img.src = fb; };
-                        });
-                    }
-                }
-
-                // Priročnik & Pravila
-                const rulesCont = document.getElementById("rulesContainer");
-                if (rulesCont) {
-                    const rSearch = ((document.getElementById("ruleSearch") && document.getElementById("ruleSearch").value) || "").toLowerCase().trim();
-                    const rCat = (document.getElementById("ruleCategoryFilter") && document.getElementById("ruleCategoryFilter").value) || "ALL";
-
-                    const filteredRules = state.rules.filter(function (r) {
-                        const mSearch = !rSearch ||
-                            (r.code && r.code.toLowerCase().indexOf(rSearch) !== -1) ||
-                            (r.title && r.title.toLowerCase().indexOf(rSearch) !== -1) ||
-                            (r.desc && r.desc.toLowerCase().indexOf(rSearch) !== -1);
-                        const mCat = rCat === "ALL" || r.category === rCat;
-                        return mSearch && mCat;
-                    });
-
-                    if (!filteredRules.length) {
-                        rulesCont.innerHTML = '<div class="p-8 text-center bg-pd-card border border-pd-border rounded-xl text-sm text-gray-400">Ni najdenih pravil.</div>';
-                    } else {
-                        rulesCont.innerHTML = filteredRules.map(function (r) {
-                            return '<div class="bg-pd-card border border-pd-border rounded-xl p-5">' +
-                                '<div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">' +
-                                '<div class="flex items-center gap-2">' +
-                                '<span class="font-mono text-xs font-extrabold text-pd-cyan">' + escapeHtml(r.code) + "</span>" +
-                                '<span class="px-2 py-0.5 rounded bg-pd-bg border border-pd-border text-[11px] font-mono text-gray-300">' + escapeHtml(r.category) + "</span></div>" +
-                                '<div class="flex items-center gap-3 text-xs font-mono">' +
-                                '<button type="button" data-action="copy-single-rule" data-id="' + escapeHtml(r.id) + '" class="text-pd-cyan hover:underline flex items-center gap-1"><i data-lucide="copy" class="w-3.5 h-3.5"></i> Discord</button>' +
-                                (cmd
-                                    ? '<button type="button" data-action="open-item-modal" data-kind="rule" data-id="' + escapeHtml(r.id) + '" class="text-pd-amber hover:underline">Uredi</button>' +
-                                      '<button type="button" data-action="delete" data-col="rules" data-id="' + escapeHtml(r.id) + '" class="text-red-400 hover:underline">Izbriši</button>'
-                                    : "") +
-                                '</div></div><h3 class="text-base sm:text-lg font-bold text-white mb-1.5">' + escapeHtml(r.title) + "</h3>" +
-                                '<p class="text-sm text-gray-300 whitespace-pre-line">' + escapeHtml(r.desc) + "</p></div>";
-                        }).join("");
-                    }
-                }
-
-                // Zaposleni
-                const offCont = document.getElementById("officersContainer");
-                if (offCont) {
-                    const oSearch = ((document.getElementById("officerSearch") && document.getElementById("officerSearch").value) || "").toLowerCase().trim();
-                    const oUnit = (document.getElementById("officerUnitFilter") && document.getElementById("officerUnitFilter").value) || "ALL";
-                    const oDuty = (document.getElementById("officerDutyFilter") && document.getElementById("officerDutyFilter").value) || "ALL";
-
-                    const filteredOff = state.officers
-                        .filter(function (o) {
-                            const mSearch = !oSearch ||
-                                (o.name && o.name.toLowerCase().indexOf(oSearch) !== -1) ||
-                                (o.badge && o.badge.toLowerCase().indexOf(oSearch) !== -1) ||
-                                (o.discord && o.discord.toLowerCase().indexOf(oSearch) !== -1);
-                            const mUnit = oUnit === "ALL" || o.unit === oUnit;
-                            const mDuty = oDuty === "ALL" || (oDuty === "ON" && o.onDuty) || (oDuty === "OFF" && !o.onDuty);
-                            return mSearch && mUnit && mDuty;
-                        })
-                        .sort(function (a, b) {
-                            const ia = RANKS.indexOf(a.rank);
-                            const ib = RANKS.indexOf(b.rank);
-                            return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
-                        });
-
-                    if (!filteredOff.length) {
-                        offCont.innerHTML = '<div class="col-span-full p-8 text-center bg-pd-card border border-pd-border rounded-xl text-sm text-gray-400">Trenutno ni vpisanih policistov v imeniku.</div>';
-                    } else {
-                        offCont.innerHTML = filteredOff.map(function (o) {
-                            const isCmdOff = COMMAND_RANKS.has(o.rank);
-                            return '<div class="bg-pd-card border border-pd-border rounded-xl p-5 flex flex-col justify-between gap-4">' +
-                                '<div><div class="flex items-center justify-between gap-2 mb-3">' +
-                                '<span class="px-2.5 py-1 rounded bg-pd-cyan/15 border border-pd-cyan/40 text-pd-cyan font-mono font-extrabold text-xs">#' + escapeHtml(o.badge) + "</span>" +
-                                '<span class="px-2.5 py-1 rounded-full text-[11px] font-mono font-bold ' +
-                                (o.onDuty ? "bg-emerald-500/15 text-emerald-400 border border-emerald-500/30" : "bg-gray-800 text-gray-400") + '">' +
-                                (o.onDuty ? "Na dolžnosti 10-8" : "Izven dolžnosti 10-7") + "</span></div>" +
-                                '<div class="flex flex-wrap items-center gap-1.5">' +
-                                '<h3 class="text-base font-bold text-white">' + escapeHtml(o.name) + "</h3>" +
-                                (isCmdOff ? '<span class="px-1.5 py-0.5 rounded bg-pd-amber/20 text-pd-amber border border-pd-amber/40 font-mono text-[10px] font-extrabold">COMMAND</span>' : "") +
-                                (o.isFto ? '<span class="px-1.5 py-0.5 rounded bg-pd-cyan/20 text-pd-cyan border border-pd-cyan/40 font-mono text-[10px] font-extrabold">FTO</span>' : "") +
-                                '</div><p class="text-xs font-mono text-gray-400 mt-0.5">Discord: ' + escapeHtml(o.discord || "-") + "</p>" +
-                                '<div class="grid grid-cols-2 gap-2 mt-3 pt-3 border-t border-pd-border/70 text-xs">' +
-                                '<div><span class="block text-[10px] font-mono text-gray-500">ČIN</span><span class="font-semibold text-pd-amber">' + escapeHtml(o.rank) + "</span></div>" +
-                                '<div><span class="block text-[10px] font-mono text-gray-500">ENOTA</span><span class="font-semibold text-white">' + escapeHtml(o.unit) + "</span></div></div></div>" +
-                                (cmd
-                                    ? '<div class="pt-3 border-t border-pd-border/60 flex items-center justify-between text-xs font-mono">' +
-                                      '<button type="button" data-action="open-item-modal" data-kind="officer" data-id="' + escapeHtml(o.id) + '" class="text-pd-cyan hover:underline">Uredi čin / FTO</button>' +
-                                      '<button type="button" data-action="delete" data-col="officers" data-id="' + escapeHtml(o.id) + '" class="text-red-400 hover:underline">Odstrani</button></div>'
-                                    : "") +
-                                "</div>";
-                        }).join("");
-                    }
-                }
-
-                // Pohvale in opomini
-                const commCont = document.getElementById("commendationsContainer");
-                if (commCont) {
-                    if (!state.commendations.length) {
-                        commCont.innerHTML = '<div class="p-8 text-center bg-pd-card border border-pd-border rounded-xl text-sm text-gray-400">Trenutno ni vpisanih pohval ali opominov.</div>';
-                    } else {
-                        commCont.innerHTML = state.commendations.map(function (c) {
-                            const praise = c.type === "POHVALA";
-                            return '<div class="bg-pd-card border ' + (praise ? "border-emerald-500/40" : "border-red-500/40") + ' rounded-xl p-5">' +
-                                '<div class="flex flex-wrap items-center justify-between gap-2 mb-2">' +
-                                '<span class="px-2.5 py-0.5 rounded font-mono font-bold text-xs ' + (praise ? "bg-emerald-500/15 text-emerald-400" : "bg-red-500/15 text-red-400") + '">' + escapeHtml(c.type) + "</span>" +
-                                '<div class="flex items-center gap-3 text-xs font-mono text-gray-400">' +
-                                '<span>Vpisal: ' + escapeHtml(c.author) + " · " + escapeHtml(c.date || "") + "</span>" +
-                                (cmd ? '<button type="button" data-action="delete" data-col="commendations" data-id="' + escapeHtml(c.id) + '" class="text-red-400 hover:underline">Izbriši</button>' : "") +
-                                '</div></div><h3 class="text-base font-bold text-white">' + escapeHtml(c.target) + "</h3>" +
-                                '<p class="text-sm text-gray-300 mt-1">' + escapeHtml(c.reason) + "</p></div>";
-                        }).join("");
-                    }
-                }
-
-                // FTO sekcija
-                renderFtoSection();
-                lucide.createIcons();
-            }
-
-            // Centralni klik listener na dokumentu
-            document.addEventListener("click", function (ev) {
-                const target = ev.target;
-                if (!target) return;
-
-                // Zapiranje modalov ob kliku na ozadje
-                if (target.hasAttribute && target.hasAttribute("data-modal-backdrop")) {
-                    closeModal(target.getAttribute("data-modal-backdrop"));
-                    return;
-                }
-
-                const actionEl = target.closest ? target.closest("[data-action]") : null;
-                if (!actionEl) return;
-
-                const action = actionEl.getAttribute("data-action");
-                if (!action) return;
-
-                if (action === "navigate") {
-                    closeMobileMenu();
-                    navigateTo(actionEl.getAttribute("data-target"));
-                } else if (action === "toggle-mobile-menu") {
-                    toggleMobileMenu();
-                } else if (action === "open-auth") {
-                    closeMobileMenu();
-                    openAuthModal(actionEl.getAttribute("data-tab") || "login");
-                } else if (action === "switch-auth-tab") {
-                    switchAuthTab(actionEl.getAttribute("data-tab") || "login");
-                } else if (action === "close-modal") {
-                    closeModal(actionEl.getAttribute("data-modal-id"));
-                } else if (action === "toggle-duty") {
-                    toggleDuty();
-                } else if (action === "logout") {
-                    closeMobileMenu();
-                    logoutOfficer();
-                } else if (action === "demo-command") {
-                    activateQuickCommandFto();
-                } else if (action === "open-item-modal") {
-                    openItemModal(actionEl.getAttribute("data-kind"), actionEl.getAttribute("data-id") || "");
-                } else if (action === "delete") {
-                    deleteEntry(actionEl.getAttribute("data-col"), actionEl.getAttribute("data-id"));
-                } else if (action === "open-lightbox") {
-                    openImageLightbox(actionEl.getAttribute("data-col"), actionEl.getAttribute("data-id"));
-                } else if (action === "set-fto-score") {
-                    const idx = Number(actionEl.getAttribute("data-crit-idx"));
-                    const sc = Number(actionEl.getAttribute("data-score"));
-                    if (ftoCriteriaWorking[idx]) {
-                        ftoCriteriaWorking[idx].score = sc;
-                        renderFtoCriteria();
-                    }
-                } else if (action === "add-fto-criterion") {
-                    const inp = document.getElementById("ftoCustomCriterionInput");
-                    const val = inp ? inp.value.trim() : "";
-                    if (!val) {
-                        showToast("Vnesi naziv kriterija.");
-                        return;
-                    }
-                    ftoCriteriaWorking.push({ label: val, score: 3 });
-                    if (inp) inp.value = "";
-                    renderFtoCriteria();
-                    showToast("Dodan kriterij: " + val);
-                } else if (action === "remove-fto-criterion") {
-                    const idx = Number(actionEl.getAttribute("data-crit-idx"));
-                    if (ftoCriteriaWorking.length <= 1) {
-                        showToast("Vsaj en kriterij mora ostati.");
-                        return;
-                    }
-                    ftoCriteriaWorking.splice(idx, 1);
-                    renderFtoCriteria();
-                } else if (action === "select-fto-candidate") {
-                    const cand = actionEl.getAttribute("data-candidate") || "";
-                    const sel = document.getElementById("ftoEvalCandidateSelect");
-                    if (sel && cand) {
-                        sel.value = cand;
-                        showToast("Izbran kandidat za oceno: " + cand);
-                    }
-                } else if (action === "copy-discord-channel") {
-                    const ch = actionEl.getAttribute("data-channel") || "#obvestila";
-                    copyToClipboard("**SLPD** — Kanal: `" + ch + "`", "Kopirano za Discord (" + ch + ")");
-                } else if (action === "copy-single-ann") {
-                    const id = actionEl.getAttribute("data-id");
-                    const a = state.announcements.find(function (x) { return x.id === id; });
-                    if (a) {
-                        copyToClipboard("📢 **SLPD OBVESTILO**\n**" + a.title + "**\n" + a.content + "\n*" + (a.author || "") + " · " + (a.date || "") + "*", "Obvestilo kopirano za Discord!");
-                    }
-                } else if (action === "copy-announcements-discord") {
-                    if (!state.announcements.length) {
-                        showToast("Ni obvestil za kopiranje.");
-                        return;
-                    }
-                    const txt = state.announcements.map(function (a) {
-                        return "• **" + a.title + "** (" + (a.date || "") + ")\n  " + a.content;
-                    }).join("\n\n");
-                    copyToClipboard("📢 **SLPD OBVESTILA**\n\n" + txt, "Obvestila kopirana za Discord!");
-                } else if (action === "copy-single-rule") {
-                    const id = actionEl.getAttribute("data-id");
-                    const r = state.rules.find(function (x) { return x.id === id; });
-                    if (r) {
-                        copyToClipboard("📘 **SLPD PRIROČNIK — `" + r.code + "` (" + r.category + ")**\n**" + r.title + "**\n" + r.desc, "Pravilo " + r.code + " kopirano za Discord!");
-                    }
-                } else if (action === "copy-rules-discord") {
-                    if (!state.rules.length) {
-                        showToast("Ni pravil za kopiranje.");
-                        return;
-                    }
-                    const txt = state.rules.map(function (r) {
-                        return "**`" + r.code + "` | " + r.title + "** (*" + r.category + "*)\n" + r.desc;
-                    }).join("\n\n");
-                    copyToClipboard("📘 **SLPD PRIROČNIK**\n\n" + txt, "Pravila kopirana za Discord!");
-                } else if (action === "export-json") {
-                    const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
-                    const url = URL.createObjectURL(blob);
-                    const a = document.createElement("a");
-                    a.href = url;
-                    a.download = "slpd-baza-" + new Date().toISOString().slice(0, 10) + ".json";
-                    document.body.appendChild(a);
-                    a.click();
-                    document.body.removeChild(a);
-                    URL.revokeObjectURL(url);
-                    showToast("JSON baza izvožena.");
-                }
-            });
-
-            // Tipka Escape zapre odprt modal
-            document.addEventListener("keydown", function (ev) {
-                if (ev.key === "Escape") {
-                    ["authModal", "itemModal", "lightBoxModal"].forEach(closeModal);
-                }
-            });
-
-            // Delegiran submit listener za vse obrazce
-            document.addEventListener("submit", function (ev) {
-                const form = ev.target;
-                if (!form || !form.id) return;
-                ev.preventDefault();
-
-                if (form.id === "loginForm") {
-                    const badge = document.getElementById("loginBadge").value;
-                    const pin = document.getElementById("loginPin").value;
-                    if (loginOfficer(badge, pin)) {
-                        form.reset();
-                        closeModal("authModal");
-                    }
-                } else if (form.id === "registerForm") {
-                    const ok = registerOfficer({
-                        name: document.getElementById("regName").value,
-                        badge: document.getElementById("regBadge").value,
-                        discord: document.getElementById("regDiscord").value,
-                        unit: document.getElementById("regUnit").value,
-                        rank: document.getElementById("regRank").value,
-                        pin: document.getElementById("regPin").value,
-                        isFto: document.getElementById("regIsFto").checked
-                    });
-                    if (ok) {
-                        form.reset();
-                        closeModal("authModal");
-                    }
-                } else if (form.id === "dynamicItemForm") {
-                    handleDynamicFormSubmit(form);
-                } else if (form.id === "ftoAssignForm") {
-                    if (!isCommand()) {
-                        showToast("Samo COMMAND lahko dodeljuje na usposabljanje.");
-                        return;
-                    }
-                    const trId = document.getElementById("ftoTraineeSelect").value;
-                    const insId = document.getElementById("ftoInstructorSelect").value;
-                    const phase = document.getElementById("ftoPhaseInput").value.trim();
-                    const trainee = state.officers.find(function (o) { return o.id === trId; });
-                    const instructor = state.officers.find(function (o) { return o.id === insId; });
-                    if (!trainee || !instructor || !phase) {
-                        showToast("Izpolni vsa polja za dodelitev na FTO.");
-                        return;
-                    }
-                    state.ftoAssignments.unshift({
-                        id: "ftoa-" + Date.now(),
-                        traineeId: trainee.id,
-                        traineeName: trainee.name,
-                        traineeBadge: trainee.badge,
-                        traineeRank: trainee.rank,
-                        instructorId: instructor.id,
-                        instructorName: instructor.name,
-                        instructorBadge: instructor.badge,
-                        phase: phase
-                    });
-                    document.getElementById("ftoPhaseInput").value = "";
-                    saveState();
-                    renderAll();
-                    showToast(trainee.name + " dodeljen na FTO usposabljanje.");
-                } else if (form.id === "ftoEvalForm") {
-                    if (!isFto()) {
-                        showToast("Samo FTO inštruktor lahko shrani oceno.");
-                        return;
-                    }
-                    const cand = document.getElementById("ftoEvalCandidateSelect").value;
-                    const topic = document.getElementById("ftoEvalTopicInput").value.trim();
-                    const comment = document.getElementById("ftoEvalCommentInput").value.trim();
-                    const user = getCurrentUser();
-                    if (!cand || !topic) {
-                        showToast("Izberi kandidata in vnesi sklop/nalogo.");
-                        return;
-                    }
-                    state.ftoEvaluations.unshift({
-                        id: "ftoe-" + Date.now(),
-                        candidate: cand,
-                        topic: topic,
-                        criteria: ftoCriteriaWorking.map(function (c) { return { label: c.label, score: Number(c.score) }; }),
-                        average: Number(computeFtoAverage()),
-                        comment: comment,
-                        instructor: user ? (user.name + " (#" + user.badge + ")") : "FTO",
-                        date: new Date().toLocaleDateString("sl-SI")
-                    });
-                    document.getElementById("ftoEvalTopicInput").value = "";
-                    document.getElementById("ftoEvalCommentInput").value = "";
-                    ftoCriteriaWorking = DEFAULT_FTO_CRITERIA.map(function (label) { return { label: label, score: 3 }; });
-                    saveState();
-                    renderAll();
-                    showToast("FTO ocena shranjena.");
-                }
-            });
-
-            // Delegiran change listener za nalaganje slik, filtre in uvoz JSON
-            document.addEventListener("change", function (ev) {
-                const el = ev.target;
-                if (!el) return;
-
-                if (el.id === "inpFile" && el.files && el.files[0]) {
-                    const file = el.files[0];
-                    const reader = new FileReader();
-                    reader.onload = function (loadEv) {
-                        const img = new Image();
-                        img.onload = function () {
-                            const maxW = 800;
-                            const scale = Math.min(1, maxW / (img.width || maxW));
-                            const canvas = document.createElement("canvas");
-                            canvas.width = Math.max(1, Math.round((img.width || maxW) * scale));
-                            canvas.height = Math.max(1, Math.round((img.height || 450) * scale));
-                            const ctx = canvas.getContext("2d");
-                            if (ctx) {
-                                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-                                pendingImageDataUrl = canvas.toDataURL("image/jpeg", 0.75);
-                                showToast("Slika naložena.");
-                            }
-                        };
-                        img.src = loadEv.target.result;
-                    };
-                    reader.readAsDataURL(file);
-                } else if (el.id === "importJsonInput" && el.files && el.files[0]) {
-                    const reader = new FileReader();
-                    reader.onload = function (loadEv) {
-                        try {
-                            const imported = JSON.parse(String(loadEv.target.result || "{}"));
-                            state = Object.assign(createInitialState(), imported);
-                            saveState();
-                            renderAll();
-                            showToast("JSON baza uspešno uvožena.");
-                        } catch (err) {
-                            showToast("Neveljavna JSON datoteka.");
-                        }
-                    };
-                    reader.readAsText(el.files[0]);
-                    el.value = "";
-                } else if (
-                    el.id === "vehicleRankFilter" ||
-                    el.id === "vehicleUnitFilter" ||
-                    el.id === "uniformRankFilter" ||
-                    el.id === "uniformUnitFilter" ||
-                    el.id === "ruleCategoryFilter" ||
-                    el.id === "officerUnitFilter" ||
-                    el.id === "officerDutyFilter"
-                ) {
-                    renderAll();
-                }
-            });
-
-            // Delegiran input listener za iskalnike
-            document.addEventListener("input", function (ev) {
-                const el = ev.target;
-                if (!el || !el.id) return;
-                if (
-                    el.id === "vehicleSearch" ||
-                    el.id === "uniformSearch" ||
-                    el.id === "ruleSearch" ||
-                    el.id === "officerSearch"
-                ) {
-                    renderAll();
-                }
-            });
-
-            // Inicializacija
-            populateRankSelects();
-            renderAll();
-        })();
-    </script>
-</body>
-</html>
+                    open
